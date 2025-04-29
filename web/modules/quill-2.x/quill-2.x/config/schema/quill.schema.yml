@@ -1,0 +1,15 @@
+# Schema for the configuration files of the Quill module.
+
+editor.settings.quill:
+  type: mapping
+  label: 'Quill settings'
+  mapping:
+    placeholder:
+      type: string
+      label: 'Placeholder text'
+    theme:
+      type: string
+      label: 'Theme'
+    paste_without_formatting:
+      type: boolean
+      label: 'Paste Without Formatting'

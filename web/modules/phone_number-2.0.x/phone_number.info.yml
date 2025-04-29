@@ -1,0 +1,7 @@
+name: Phone Number
+type: module
+description: An international phone number field type with flexible validation.
+package: Field types
+core_version_requirement: ^9.2 || ^10 || ^11
+dependencies:
+  - drupal:field

@@ -1,0 +1,7 @@
+name: Quill
+type: module
+description: 'WYSIWYG editing for rich text using Quill'
+package: Content Authoring
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+dependencies:
+  - drupal:editor
