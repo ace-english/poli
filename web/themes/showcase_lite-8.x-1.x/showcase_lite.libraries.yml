@@ -392,7 +392,7 @@ color-gray:
   version: VERSION
   css:
     theme:
-      css/theme/color-gray.css: { weight: 100, preprocess: FALSE }
+      css/theme/terri-theme.css: { weight: 100, preprocess: FALSE }
 
 ####################
 # Fonts collection #

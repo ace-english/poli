@@ -43,6 +43,9 @@
     text-align: center;
   }
 }
+.site-branding__logo > img{
+  height: 50px;
+}
 
 /*header layout*/
 .header-container {
