@@ -81,6 +81,7 @@
 }
 .site-logo {
   padding-right: 5px;
+  max-height: 80px;
 }
 .site-logo img {
   display: block;
