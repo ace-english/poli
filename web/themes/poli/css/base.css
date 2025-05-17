@@ -541,3 +541,16 @@ th {
 td {
   padding: 5px;
 }
+
+
+#block-poli-maingalleryblock .block-content > div,
+.poli-gallery .block-content > div{
+    display: flex;
+    gap: 5px;
+}
+
+#block-poli-maingalleryblock .block-content .field-item .image-field img
+.poli-gallery .block-content .field-item .image-field img{
+    max-height: 300px;
+    width: auto;
+}
