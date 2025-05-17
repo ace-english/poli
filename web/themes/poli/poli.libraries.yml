@@ -5,6 +5,7 @@ global-styling:
       css/base.css: {}
     layout:
       css/layout.css: {}
+      css/poli.css: {}
     component:
       css/core.css: {}
       css/block.css: {}
