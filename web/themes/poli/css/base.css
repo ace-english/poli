@@ -549,7 +549,7 @@ td {
     gap: 5px;
 }
 
-#block-poli-maingalleryblock .block-content .field-item .image-field img
+#block-poli-maingalleryblock .block-content .field-item .image-field img,
 .poli-gallery .block-content .field-item .image-field img{
     max-height: 300px;
     width: auto;
