@@ -11,3 +11,7 @@
   --dark-purple: #1a0d1eff;
   --raisin-black: #1d1a1dff;
 }
+
+body{
+  background-color: var(--dark-purple);
+}
