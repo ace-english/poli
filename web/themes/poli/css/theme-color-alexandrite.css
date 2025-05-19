@@ -19,8 +19,8 @@
   font-style: normal;
 }
 
-.meow-script-regular {
-  font-family: "Meow Script", cursive;
+.handwritten {
+  font-family: "Fasthand", cursive;
   font-weight: 400;
   font-style: normal;
 }
@@ -42,6 +42,10 @@
 
 body{
   background-color: var(--dark-purple);
+}
+
+.site-name{
+  font-family: "Fasthand", cursive;
 }
 
 .page-title{
