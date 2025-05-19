@@ -32,3 +32,13 @@ function poli_preprocess_breadcrumb(&$variables) {
 function poli_preprocess_html(&$variables) {
   $variables['is_front'] = \Drupal::service('path.matcher')->isFrontPage();
 }
+
+/**
+ * Implements hook_library_info_alter().
+ */
+function YOUR_MODULE_library_info_alter(array &$libraries, string $extension): void {
+	if ($extension == 'core') {
+	  $libraries['ckeditor5']['dependencies'][] = 'gin/ckeditor5';
+	}
+  }
+  
