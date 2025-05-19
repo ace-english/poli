@@ -45,3 +45,13 @@
   text-decoration-color: var(--lilac-purple);
   font-family: "Pathway Gothic One", sans-serif;
 }
+
+
+/*CK editor */
+.ck.ck-editor__main > .ck-editor__editable {
+  background-color: transparent;
+}
+
+#node-page-edit-form > input{
+  background-color: transparent;
+}
