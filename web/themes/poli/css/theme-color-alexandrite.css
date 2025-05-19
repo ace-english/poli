@@ -25,13 +25,6 @@
   font-style: normal;
 }
 
-.outfit-thin{
-  font-family: "Outfit", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 100;
-  font-style: normal;
-}
-
 .alegreya {
   font-family: "Alegreya", serif;
   font-optical-sizing: auto;
@@ -39,27 +32,16 @@
   font-style: normal;
 }
 
-
-body{
-  background-color: var(--dark-purple);
-  font-family: "Outfit", sans-serif;
-}
-
 .site-name{
   font-family: "Fasthand", cursive;
   font-size: 47px;
+}
+.site-slogan{
+  font-family: "Alegreya", serif;
 }
 
 .page-title{
   text-decoration: underline;
   text-decoration-color: var(--lilac-purple);
   font-family: "Pathway Gothic One", sans-serif;
-}
-
-.page-tabs li,
-.menu li{
-  font-family: "Alegreya", serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
 }

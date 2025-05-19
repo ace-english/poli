@@ -1,0 +1,5 @@
+name: 'xClaro'
+type: module
+description: 'This module adds a dark display to Claro.'
+package: Other
+core_version_requirement: ^11

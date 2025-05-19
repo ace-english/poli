@@ -1,0 +1,19 @@
+/*
+ * Hi Gin Login!
+ */
+
+.user-form-page__user-form {
+  background-color: black;
+}
+
+body.gin-login .toolbar-icon-default::before {
+  background-color: #ccd;
+}
+
+body.gin-login {
+  color: #ccd;
+}
+
+body.gin-login .user-form-page .forgot-password-link {
+  color: #09f;
+}

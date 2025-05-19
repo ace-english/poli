@@ -1,0 +1,31 @@
+.make-me-dark {
+  #coffee-form {
+    background-color: #222;
+    color: #ccd;
+    border-color: #555;
+  }
+  #coffee-form-inner {
+    background-color: #161617;
+  }
+  #coffee-q {
+    background-color: #222;
+    border: 1px solid #555;
+    color: #ccd;
+    &:hover {
+      box-shadow: inset 0 0 0 1px #232429;
+      border-color: #232429;
+    }
+  }
+  #coffee-results {
+    .ui-widget-content {
+      background-color: #222;
+    }
+    a {
+      color: #ccd;
+      &:hover {
+        color: #ccd;
+        background-color: #555;
+      }
+    }
+  }
+}

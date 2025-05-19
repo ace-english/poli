@@ -1,0 +1,62 @@
+/*
+ * Make Dashboard dark
+ */
+
+.make-me-dark .dashboard {
+  & .block-menu {
+    & ul.menu {
+      & li.menu-item {
+        & a {
+          color: #ccd;
+        }
+      }
+    }
+  }
+  & .block-views {
+    & a {
+      color: #ccd;
+    }
+  }
+  & .layout {
+    & .block {
+      border: 1px solid #555;
+      border-radius: inherit;
+      box-shadow: 0 4px 8px -1px #12121714;
+
+      & h2 {
+        color: white;
+        border-radius: inherit;
+        background: #222;
+        margin-inline: 0;
+        margin-top: 0;
+      }
+
+      /*
+       * Announcement block theming
+       */
+
+      & .announcement {
+        & a {
+          color: #ccd;
+        }
+      }
+
+      & .announcement__date {
+        color: #ccd;
+      }
+    }
+  }
+}
+
+.layout-builder {
+  background-color: #161617;
+}
+
+.layout-builder__add-section,
+.layout-builder__add-block {
+  background-color: #222;
+}
+
+.layout-builder-block {
+  background-color: black;
+}
