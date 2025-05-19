@@ -3,10 +3,12 @@ global-styling:
   css:
     base:
       css/base.css: {}
+      css/theme-color-alexandrite.css: {}
     layout:
       css/layout.css: {}
     component:
       css/core.css: {}
+      css/gallery.css: {}
       css/block.css: {}
       css/font-icon.css: {}
       css/header.css: {}
