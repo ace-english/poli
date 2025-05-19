@@ -2,26 +2,14 @@
 ---------------------------------------- */
 :root {
 
-    /* CSS HEX */
-    --sage-green: #9aab89ff;
-    --fog-green: #cdd5c4ff;
-    --platinum-white: #dfdfdfff;
-    --thistle-purple: #cec3d2ff;
-    --lilac-purple: #bca6c5ff;
-    --quartz-gray: #A098A2;
-    --dim-gray: #716c71ff;
-    --midnight-purple: #1a0d1eff;
-    --dark-purple: #1a0d1eff;
-    --raisin-black: #1d1a1dff;
-
     
   --primary: #A098A2;
   --secondary: #9aab89ff;
   --dark: #1d1a1dff;
   --light: #dfdfdfff;
-  --border: #99A4716c71ffC1;
+  --border: #716c71ff;
 
-  --color-text: #cdd5c4ff;
+  --color-text: #cec3d2ff;
   --color-heading: #cec3d2ff;
   
 }
@@ -558,7 +546,10 @@ td {
   padding: 5px;
 }
 
-/*
+
+
+/* Gallery
+---------------------------------------- */
 #block-poli-maingalleryblock .block-content > div,
 .poli-gallery .block-content > div{
     display: flex;
@@ -570,4 +561,3 @@ td {
     max-height: 300px;
     width: auto;
 }
-*/
