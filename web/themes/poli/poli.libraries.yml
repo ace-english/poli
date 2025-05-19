@@ -5,10 +5,8 @@ global-styling:
       css/base.css: {}
     layout:
       css/layout.css: {}
-      css/poli.css: {}
     component:
       css/core.css: {}
-      css/gallery.css: {}
       css/block.css: {}
       css/font-icon.css: {}
       css/header.css: {}
@@ -25,8 +23,6 @@ global-styling:
       css/clear.css: {}
       css/extra.css: {}
       css/responsive.css: {}
-    theme:
-      css/theme-color-alexandrite.css: {}
   js:
     js/poli.js: {}
   dependencies:
