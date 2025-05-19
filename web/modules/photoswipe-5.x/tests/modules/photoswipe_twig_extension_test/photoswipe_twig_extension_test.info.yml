@@ -1,0 +1,5 @@
+name: 'Photoswipe Twig Extension Test'
+type: module
+description: 'Support module for testing Photoswipe Twig extensions.'
+package: Testing
+core_version_requirement: ^9.3 || ^10 || ^11
