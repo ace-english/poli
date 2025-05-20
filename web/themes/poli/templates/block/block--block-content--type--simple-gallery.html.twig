@@ -39,16 +39,16 @@
  * @see template_preprocess_block()
  */
 #}
+    {{ dump() }}
 <div{{ attributes.addClass('block') }}>
   {{ title_prefix }}
   {% if label %}
     <h2{{ title_attributes.addClass('block-title') }}>{{ label }}</h2>
   {% endif %}
   {{ title_suffix }}
-  <div class="poli-gallery" id="gallery">
+  <div class="poli-gallery">
   {% block content %}
     {{ content }}
-    {{ dump() }}
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->

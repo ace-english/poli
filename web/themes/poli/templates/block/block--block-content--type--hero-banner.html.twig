@@ -32,9 +32,11 @@
     <h2{{ title_attributes.addClass('block-title') }}>{{ label }}</h2>
   {% endif %}
   {{ title_suffix }}
-  <div class="block-content">
+  <div class="block-content hero-banner">
   {% block content %}
-    {{ content }}
+  {{field_background_media}}
+    <h1>{{ field_main_text }}</h1>
+    <p class="h2">{{field_secondary_text}}</p>
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->
