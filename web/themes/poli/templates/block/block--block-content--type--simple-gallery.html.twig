@@ -31,9 +31,16 @@
     <h2{{ title_attributes.addClass('block-title') }}>{{ label }}</h2>
   {% endif %}
   {{ title_suffix }}
-  <div class="poli-gallery">
+  <div class="poli-gallery" id="gallery">
   {% block content %}
+  {{dump()}}
     {{ content }}
+</div>
+  <div class="photoswipe-gallery" id="gallery">
+  {% block content %}
+  {{dump()}}
+    {{ content }}
+
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->
