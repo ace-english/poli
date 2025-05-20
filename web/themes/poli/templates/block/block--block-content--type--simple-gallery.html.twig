@@ -39,7 +39,7 @@
  * @see template_preprocess_block()
  */
 #}
-    {{ dump() }}
+    {{ dump(content.field_images) }}
 <div{{ attributes.addClass('block') }}>
   {{ title_prefix }}
   {% if label %}

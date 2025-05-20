@@ -25,18 +25,13 @@
  * @see template_preprocess_block()
  */
 #}
-    {{ dump() }}
+    {{ dump(content) }}
 <div{{ attributes.addClass('block') }}>
-  {{ title_prefix }}
-  {% if label %}
-    <h2{{ title_attributes.addClass('block-title') }}>{{ label }}</h2>
-  {% endif %}
-  {{ title_suffix }}
   <div class="block-content hero-banner">
   {% block content %}
-  {{field_background_media}}
-    <h1>{{ field_main_text }}</h1>
-    <p class="h2">{{field_secondary_text}}</p>
+  {{content.field_background_media}}
+    <h1>{{ content.field_main_text }}</h1>
+    <p class="h2">{{content.field_secondary_text}}</p>
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->
