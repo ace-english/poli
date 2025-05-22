@@ -33,13 +33,13 @@
 -
 
 
-
+good:
+    {{ dump(content.field_images) }}
 
  *
  * @see template_preprocess_block()
  */
 #}
-    {{ dump(content.field_images) }}
 <div{{ attributes.addClass('block') }}>
   {{ title_prefix }}
   {% if label %}
@@ -48,7 +48,9 @@
   {{ title_suffix }}
   <div class="poli-gallery">
   {% block content %}
-    {{ content }}
+    {% for image in content.field_images %}
+        {{image}}
+    {% endfor %}
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->
