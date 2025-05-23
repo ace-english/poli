@@ -8,6 +8,7 @@ global-styling:
       css/layout.css: {}
     component:
       css/core.css: {}
+      css/hero.css: {}
       css/gallery.css: {}
       css/block.css: {}
       css/font-icon.css: {}
