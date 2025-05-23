@@ -56,9 +56,10 @@ bad
   {% endif %}
   {{ title_suffix }}
   <div class="poli-gallery">
-    {% for image in content.field_images %}
-        {{dump(image)}}
-    {% endfor %}
+      {% for paragraph in content.field_images if paragraph['#paragraph'] is defined %}
+        {# Access paragraph fields here #}
+        {{ paragraph.content }}
+      {% endfor %}
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->
