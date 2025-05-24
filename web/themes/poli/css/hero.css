@@ -14,6 +14,8 @@
     font-size:5em;
     -webkit-text-stroke: 2px #dfdfdf;
     text-stroke: 2px #dfdfdf;
+    max-width: 100%;
+    padding: 0
 }
 
 .hero-banner #hero-subtitle{

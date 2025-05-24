@@ -1,13 +1,10 @@
 /*
  * Layout
- */
+ *
  /* Layout -> containers */
 .container {
   position: relative;
-  width: 100%;
-  max-width: 1170px;
   margin: 0 auto;
-  padding: 0 10px;
  }
  /* Layout -> Main wrapper (Main + Sidebar) */
  .main-wrapper {
