@@ -2,7 +2,6 @@
 
 .hero-banner *{
     left: 6%;
-    position: absolute;
     width:100%;
     left:0;
     right:0;
@@ -10,11 +9,13 @@
 }
 
 .hero-banner #hero-title{
+    position: absolute;
     top: 20%;
     font-size:5em;
 }
 
 .hero-banner #hero-subtitle{
+    position: absolute;
     top: 46%;
     font-size:2.5em;
 }
