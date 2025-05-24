@@ -1,23 +1,27 @@
 
+.hero-banner #hero-subtitle,
+.hero-banner #hero-title{
 
-.hero-banner *{
+    position: absolute;
     left: 6%;
-    width:100%;
-    left:0;
-    right:0;
-    top:0;
+    color: #0000009c;
+
 }
 
 .hero-banner #hero-title{
     position: absolute;
     top: 20%;
     font-size:5em;
+    -webkit-text-stroke: 2px #dfdfdf;
+    text-stroke: 2px #dfdfdf;
 }
 
 .hero-banner #hero-subtitle{
     position: absolute;
     top: 46%;
     font-size:2.5em;
+    -webkit-text-stroke: 1px #dfdfdf;
+    text-stroke: 1px #dfdfdf;
 }
 
 .content:has(.hero-banner){
