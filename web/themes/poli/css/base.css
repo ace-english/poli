@@ -239,7 +239,6 @@ audio:not([controls]) {
 img,
 picture,
 svg {
-  max-width: 100% !important;
   height: auto;
   margin: 0;
   padding: 0;

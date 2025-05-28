@@ -1,8 +1,10 @@
 /* Common for all blocks */
 .block,
 .block-title,
+.block-menu,
 .block-content {
   position: relative;
   max-width: 1170px;
   padding: 0 10px;
+  margin: auto;
 }
