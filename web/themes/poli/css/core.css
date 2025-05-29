@@ -2,7 +2,7 @@
  * Drupal core
  */
   /* Core -> contextual-links */
-  .header-top .contextual-links {
+  .header-bottom .contextual-links {
     display: none;
   }
  /* Core -> Fields */

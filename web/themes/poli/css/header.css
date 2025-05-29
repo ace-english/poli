@@ -1,15 +1,15 @@
 /*
  * Header main
  */
-/* Header -> Header top */
-.header-top,
+/* Header -> Header bottom */
+.header-bottom,
 .header {
   position: relative;
   width: 100%;
   margin: 0;
 	padding: 0;
 }
-.header-top-container {
+.header-bottom-container {
   position: relative;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -27,16 +27,16 @@
           gap: 1rem;
           flex-wrap: wrap;
 }
-.region-header-top-left,
-.region-header-top-right {
+.region-header-bottom-left,
+.region-header-bottom-right {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
 }
-.header-top-block p:last-of-type {
+.header-bottom-block p:last-of-type {
   margin: 0;
 }
-.header-top ul {
+.header-bottom ul {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
@@ -45,7 +45,7 @@
   list-style: none;
   list-style-type: none;
 }
-.header-top-block .block-title {
+.header-bottom-block .block-title {
   font-size: 1.2rem;
 }
 /* Header -> Header main */

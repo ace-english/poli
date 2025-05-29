@@ -8,9 +8,9 @@ core_version_requirement: ^9 || ^10 || ^11
 libraries:
   - poli/global-styling
 regions:
-  header_top_left: 'Header Top Left'
-  header_top_right: 'Header Top Right'
   header: Header
+  header_bottom_left: 'Header Bottom Left'
+  header_bottom_right: 'Header Bottom Right'
   primary_menu: 'Primary menu'
   search_box: 'Search Box'
   page_header: 'Page Header'
