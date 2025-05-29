@@ -18,6 +18,11 @@ use Drupal\gin\GinSettings;
 function gin_form_alter(&$form, $form_state, $form_id) {
   \Drupal::classResolver(GinContentFormHelper::class)->formAlter($form, $form_state, $form_id);
 
+    // Don't unset actions for media_directories forms.
+    if (str_contains($form['#form_id'], 'media_directories_add_form')) {
+      return;
+    }
+
   // User form (Login, Register or Forgot password).
   if (strpos($form_id, 'user_login') !== FALSE || strpos($form_id, 'user_register') !== FALSE || strpos($form_id, 'user_pass') !== FALSE) {
     $form['actions']['submit']['#attributes']['class'][] = 'button--primary';
