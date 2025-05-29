@@ -42,13 +42,13 @@ bad
     {% endfor %}
 
 
+    {{ dump(content.field_images) }}
+    {{ dump(content.field_images|length) }}
+    {{ dump(content.field_images[0]) }}
  *
  * @see template_preprocess_block()
  */
 #}
-    {{ dump(content.field_images) }}
-    {{ dump(content.field_images|length) }}
-    {{ dump(content.field_images[0]) }}
 <div{{ attributes.addClass('block') }}>
   {{ title_prefix }}
   {% if label %}
