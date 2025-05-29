@@ -41,14 +41,18 @@ bad
         {{image}}
     {% endfor %}
 
+      {% for paragraph in content.field_images if paragraph['#paragraph'] is defined %}
+        {# Access paragraph fields here 
+        {{ paragraph.content }}
+      {% endfor %}
 
-    {{ dump(content.field_images) }}
-    {{ dump(content.field_images|length) }}
-    {{ dump(content.field_images[0]) }}
  *
  * @see template_preprocess_block()
  */
 #}
+    {{ dump(content.field_images) }}
+    {{ dump(content.field_images|length) }}
+    {{ dump(content.field_images[0]) }}
 <div{{ attributes.addClass('block') }}>
   {{ title_prefix }}
   {% if label %}
@@ -56,9 +60,5 @@ bad
   {% endif %}
   {{ title_suffix }}
   <div class="poli-gallery">
-      {% for paragraph in content.field_images if paragraph['#paragraph'] is defined %}
-        {# Access paragraph fields here #}
-        {{ paragraph.content }}
-      {% endfor %}
   </div><!--/.block-content -->
 </div><!--/.block -->
