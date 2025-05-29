@@ -7,9 +7,11 @@
   --lilac-purple: #bca6c5ff;
   --quartz-gray: #A098A2;
   --dim-gray: #716c71ff;
-  --midnight-purple: #1a0d1eff;
+  --midnight-purple: #230f28;
   --dark-purple: #1a0d1eff;
-  --raisin-black: #1d1a1dff;
+  --raisin-purple: #0f0511;
+  --dark-gray: #1d1a1dff;
+  --black: #000000ff;
   
 }
   
@@ -25,14 +27,18 @@
   font-style: normal;
 }
 
+/*
 .alegreya {
   font-family: "Alegreya", serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }
+*/
 
-.site-name{
+.site-name,
+#hero-title,
+#hero-subtitle{
   font-family: "Pathway Gothic One", sans-serif;
   font-size: 47px;
 }
@@ -41,6 +47,20 @@
   text-decoration: underline;
   text-decoration-color: var(--lilac-purple);
   font-family: "Pathway Gothic One", sans-serif;
+}
+
+/* body */
+
+body {
+  background-color: var(--raisin-purple);
+}
+
+.block-region.region-content {
+  background-color: var(--black);
+  width: 97%;
+  margin: auto;
+  padding-top: 30px;
+  padding-bottom: 30px;
 }
 
 
@@ -52,3 +72,10 @@
 #node-page-edit-form > input{
   background-color: transparent;
 }
+
+/* menu */
+
+.menu-wrap{
+  height: 120px;
+}
+
