@@ -50,6 +50,16 @@ bad
  * @see template_preprocess_block()
  */
 #}
+<script type="module">
+import PhotoSwipeLightbox from 'photoswipe/dist/photoswipe-lightbox.esm.js';
+const lightbox = new PhotoSwipeLightbox({
+  gallery: '#my-gallery',
+  children: 'a',
+  pswpModule: () => import('photoswipe/dist/photoswipe.esm.js')
+});
+lightbox.init();
+</script>
+
     {{ dump(content.field_images) }}
     {{ dump(content.field_images|length) }}
     {{ dump(content.field_images[0]) }}
