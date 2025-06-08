@@ -90,12 +90,13 @@ set node_classes = [
     {% if node_author_pic %}
       <div class="author-picture">{{ author_picture }}</div>
     {% endif %}
-    <!--
+    {#
     <div{{ author_attributes.addClass('node-submitted-details') }}>
       {% set createdDate = node.getCreatedTime|date('j F Y') %}
       {% trans %}<span>{{ author_name }}</span> <span>{{ createdDate }}</span>{% endtrans %}
       {{ metadata }}
-    </div>-->
+    </div>
+    #}
   </header>
 {% endif %}
   <div{{ content_attributes.addClass('node-content clear') }}>
