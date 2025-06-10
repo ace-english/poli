@@ -27,7 +27,5 @@ regions:
   footer_two: 'Footer Second Column'
   footer_three: 'Footer Third Column'
   footer_four: 'Footer Fourth Column'
-  footer_bottom_left: 'Footer Bottom Left'
-  footer_bottom_right: 'Footer Bottom Right'
-  footer_bottom_last: 'Footer Bottom Last'
+  footer_bottom: 'Footer Bottom'
   hidden: Hidden Blocks

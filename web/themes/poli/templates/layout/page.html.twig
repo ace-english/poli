@@ -1,9 +1,6 @@
 {% if page.page_header %}
   {% include '@poli/template-parts/header/header-page.html.twig' %}
 {% endif %}
-{% if page.header_bottom_left or page.header_bottom_right %}
-  {% include '@poli/template-parts/header/header-bottom.html.twig' %}
-{% endif %}
 {% include '@poli/template-parts/header/header.html.twig' %}
 {% if page.highlighted %}
   {% include '@poli/template-parts/highlighted.html.twig' %}
