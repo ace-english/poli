@@ -10,6 +10,7 @@
   --midnight-purple: #230f28;
   --dark-purple: #1a0d1eff;
   --raisin-purple: #0f0511;
+  --burnt-wine: #170f17;
   --dark-gray: #1d1a1dff;
   --black: #000000ff;
   
@@ -79,3 +80,9 @@ body {
   height: 120px;
 }
 
+/* footer */
+
+footer{
+  background-color: var(--burnt-wine);
+  color: ;
+}
