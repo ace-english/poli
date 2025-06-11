@@ -1,4 +1,8 @@
 
+
+
+
+/*
 .hero-banner #hero-subtitle,
 .hero-banner #hero-title{
 
@@ -26,7 +30,7 @@
 .content:has(.hero-banner){
     width:100%;
 }
-/* Common for all blocks */
+/* Common for all blocks
 .block:has(.hero-banner),
 .block-title:has(.hero-banner),
 .block-menu:has(.hero-banner),
