@@ -12,6 +12,7 @@ regions:
   header_bottom_left: 'Header Bottom Left'
   header_bottom_right: 'Header Bottom Right'
   primary_menu: 'Primary menu'
+  side_menu: 'Side menu'
   search_box: 'Search Box'
   page_header: 'Page Header'
   highlighted: Highlighted
