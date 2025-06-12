@@ -1,6 +1,23 @@
 
 
 
+.shadowbox{
+    position: absolute;
+    padding-left: 6%;
+    color: #ffffff9c;
+    background-color: #00000073;
+    width: 70%;
+    --p: 197px;
+    height: 180px;
+    aspect-ratio: 1;
+    clip-path: polygon(0 0,calc(100% - var(--p)) 0,100% 100%,0 100%);
+    top: 28%;
+  }
+
+  .hero-banner #hero-title{
+      font-size:9em;  
+      line-height: 213px;
+  }
 
 /*
 .hero-banner #hero-subtitle,
