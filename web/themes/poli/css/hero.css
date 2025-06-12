@@ -6,18 +6,32 @@
     padding-left: 6%;
     color: #ffffff9c;
     background-color: #00000073;
-    width: 70%;
-    --p: 197px;
-    height: 180px;
+    width: 77%;
+    --p: 241px;
+    height: 250px;
     aspect-ratio: 1;
     clip-path: polygon(0 0,calc(100% - var(--p)) 0,100% 100%,0 100%);
     top: 28%;
-  }
+}
 
-  .hero-banner #hero-title{
+.hero-banner{
+    margin:0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+}
+
+.hero-banner #hero-title{
       font-size:9em;  
       line-height: 213px;
-  }
+      margin-bottom: -51px;
+      color: #ffffff9c;
+}
+
+.hero-banner #hero-subtitle{
+      margin-left: 12px;
+      color: #ffffff9c;
+}
 
 /*
 .hero-banner #hero-subtitle,
