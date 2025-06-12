@@ -2,7 +2,7 @@
 
 
 .shadowbox{
-    position: absolute;
+    position: fixed;
     padding-left: 6%;
     color: #ffffff9c;
     background-color: #00000073;
@@ -31,6 +31,11 @@
 .hero-banner #hero-subtitle{
       margin-left: 12px;
       color: #ffffff9c;
+}
+
+.hero-banner .field--type-image{
+    right:-50%;
+    position: fixed;
 }
 
 /*
