@@ -29,7 +29,6 @@
     </div><!--/main-container -->
   </div><!--/container -->
 </div><!--/main-wrapper -->
-<div class="side-menu">
-{% if page.highlighted %}
-</div><!--/side-menu -->
+{% if page.side_menu %}
+  {% include '@poli/template-parts/content-parts/side_menu.html.twig' %}
 {% include '@poli/template-parts/footer/footer.html.twig' %}
