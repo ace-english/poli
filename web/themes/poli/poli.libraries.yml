@@ -27,7 +27,7 @@ global-styling:
       css/clear.css: {}
       css/extra.css: {}
       css/responsive.css: {}
-      css/side_menu.css: {}
+      css/side-menu.css: {}
   js:
     js/poli.js: {}
   dependencies:
