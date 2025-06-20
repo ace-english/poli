@@ -4,14 +4,15 @@
 .shadowbox{
     position: fixed;
     padding-left: 6%;
+    top: 28%;
+    left:0;
     color: #ffffff9c;
     background-color: #00000073;
-    width: 77%;
+    width: 930px;
     --p: 241px;
     height: 250px;
     aspect-ratio: 1;
     clip-path: polygon(0 0,calc(100% - var(--p)) 0,100% 100%,0 100%);
-    top: 28%;
 }
 
 .hero-banner{

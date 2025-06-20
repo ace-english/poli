@@ -1,0 +1,37 @@
+.side-menu {
+    height: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+}
+
+.block-region.region-side-menu {
+    height: 100%;
+  }
+
+.side-menu ul,
+.side-menu ul.menu{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-around;
+
+}
+
+.side-menu li {
+    flex-grow: 1;
+    margin: auto; 
+    display: flex;
+    align-items: center;
+  }
+
+#block-poli-main-menu {
+    height: 100%;
+  }
+
+/* function for collapsing children on hover
+
+.menu-item.menu-item-level-1.expanded.menu-item-has-children.active:hover{
+    display: flex;
+}
+     */
