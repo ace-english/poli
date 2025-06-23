@@ -39,3 +39,9 @@
     display: flex;
 }
      */
+
+/* create margin for body */
+
+div:has(.side-menu)>.main-wrapper {
+  margin-right: 150px;
+}

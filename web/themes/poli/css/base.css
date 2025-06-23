@@ -560,3 +560,8 @@ td {
     max-height: 300px;
     width: auto;
 }
+
+
+.main-wrapper {
+  min-height: 69vh;
+}
