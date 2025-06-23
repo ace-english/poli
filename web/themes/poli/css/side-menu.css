@@ -18,6 +18,10 @@
 
 }
 
+#block-poli-main-menu > .menu {
+  padding: 150px 28px 200px;
+}
+
 .side-menu  #block-poli-main-menu li {
     flex-grow: 1;
     margin: auto; 
