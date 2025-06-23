@@ -1,6 +1,6 @@
-.side-menu {
+.side-menu{
     height: 100%;
-    position: fixed;
+    position: absolute;
     top: 0;
     right: 0;
 }
@@ -9,8 +9,8 @@
     height: 100%;
   }
 
-.side-menu ul,
-.side-menu ul.menu{
+.side-menu  #block-poli-main-menu ul,
+.side-menu  #block-poli-main-menu ul.menu{
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -18,7 +18,7 @@
 
 }
 
-.side-menu li {
+.side-menu  #block-poli-main-menu li {
     flex-grow: 1;
     margin: auto; 
     display: flex;

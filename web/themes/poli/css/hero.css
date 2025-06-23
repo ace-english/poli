@@ -16,11 +16,6 @@
 }
 
 .hero-banner{
-    margin:0;
-    padding: 0;
-    width: 100%;
-    height: 100vh;
-    transform: translate(-50%);
 }
 
 .hero-banner #hero-title{
@@ -41,6 +36,11 @@
     left:-50%;
     */
     position: fixed;
+    margin:0;
+    padding: 0;
+    min-width: 100%;
+    min-height: 100vh;
+    transform: translate(-50%);
 }
 
 /*
