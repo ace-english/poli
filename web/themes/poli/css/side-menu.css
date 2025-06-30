@@ -1,9 +1,10 @@
 .side-menu{
     height: 100%;
-    position: absolute;
+    position: fixed;
     top: 0;
     right: 0;
     margin-right: 3%;
+    z-index: 100;
 }
 
 .block-region.region-side-menu {
@@ -39,5 +40,5 @@
 /* create margin for body */
 
 div:has(.side-menu)>.main-wrapper {
-  margin-right: 150px;
+  margin-right: 205px;
 }
