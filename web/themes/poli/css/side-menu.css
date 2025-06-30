@@ -9,7 +9,6 @@
     height: 100%;
   }
 
-.side-menu  #block-poli-main-menu ul,
 .side-menu  #block-poli-main-menu ul.menu{
     display: flex;
     flex-direction: column;
