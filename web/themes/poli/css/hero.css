@@ -2,7 +2,7 @@
 
 
 .shadowbox{
-    position: fixed;
+    position: absolute;
     padding-left: 6%;
     top: 28%;
     left:0;
@@ -23,6 +23,7 @@
       line-height: 213px;
       margin-bottom: -51px;
       color: #ffffff9c;
+      letter-spacing: -5.5px;
 }
 
 .hero-banner #hero-subtitle{
@@ -34,13 +35,13 @@
     /*
     right:-50%;
     left:-50%;
-    */
     position: fixed;
+    transform: translate(-50%);
+    */
     margin:0;
     padding: 0;
     min-width: 100%;
     min-height: 100vh;
-    transform: translate(-50%);
 }
 
 /*
