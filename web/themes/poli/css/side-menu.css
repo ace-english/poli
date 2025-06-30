@@ -3,6 +3,7 @@
     position: absolute;
     top: 0;
     right: 0;
+    margin-right: 3%;
 }
 
 .block-region.region-side-menu {
@@ -14,13 +15,9 @@
     flex-direction: column;
     height: 100%;
     justify-content: space-around;
+    padding: 150px 42px 200px;
 
 }
-
-#block-poli-main-menu > .menu {
-  padding: 150px 28px 200px;
-}
-
 .side-menu  #block-poli-main-menu li {
     flex-grow: 1;
     margin: auto; 
