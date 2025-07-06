@@ -14,8 +14,8 @@
  * @ingroup themeable
  */
 #}
-{% if path is not empty %}
 {{dump()}}
+{% if path is not empty %}
   <a href="{{ path }}" {{ attributes }}>{{ image }}</a>
 {% else %}
   <!-- Broken image detected in photoswipe-image-formatter.html.twig. Please check the source field values. -->
