@@ -17,6 +17,9 @@
 {{dump()}}
 {% if path is not empty %}
   <a href="{{ path }}" {{ attributes }}>{{ image }}</a>
+  <p>Path found: 
+  {{path}}</p>
 {% else %}
+<p>Path not found</p>
   <!-- Broken image detected in photoswipe-image-formatter.html.twig. Please check the source field values. -->
 {% endif %}
