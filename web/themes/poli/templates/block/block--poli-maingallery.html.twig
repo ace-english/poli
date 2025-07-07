@@ -48,27 +48,25 @@ bad
 
  *
  * @see template_preprocess_block()
- */
-#}
-<script type="module">
-import PhotoSwipeLightbox from 'photoswipe/dist/photoswipe-lightbox.esm.js';
-const lightbox = new PhotoSwipeLightbox({
-  gallery: '#my-gallery',
-  children: 'a',
-  pswpModule: () => import('photoswipe/dist/photoswipe.esm.js')
-});
-lightbox.init();
-</script>
 
+ https://photoswipe.com/data-sources/
     {{ dump(content.field_images) }}
     {{ dump(content.field_images|length) }}
     {{ dump(content.field_images[0]) }}
+ 
+ */
+#}
+<script type="module">
+</script>
+
+    {{ dump(content) }}
 <div{{ attributes.addClass('block') }}>
   {{ title_prefix }}
   {% if label %}
     <h2{{ title_attributes.addClass('block-title') }}>{{ label }}</h2>
   {% endif %}
   {{ title_suffix }}
-  <div class="poli-gallery">
+  <div class="poli-gallery photoswipe-gallery">
+  {{content}}
   </div><!--/.block-content -->
 </div><!--/.block -->
