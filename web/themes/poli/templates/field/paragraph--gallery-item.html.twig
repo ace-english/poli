@@ -72,12 +72,10 @@
 
 
     {{ dump(content.field_gallery_item_content.0.entity) }}
-    {% set entity=content.field_gallery_item_content.0.entity %}
-    {{dump(entity)}}
-    {{ dump(entity.filename) }}
-    {{ dump(entity.uri.value) }}
-    {{ dump(entity.createFileUrl()) }}
-    {{ dump(entity.url) }}
+    {{ dump(content.field_gallery_item_content.0.entity.filename) }}
+    {{ dump(content.field_gallery_item_content.0.entity.uri.value) }}
+    {{ dump(content.field_gallery_item_content.0.entity.createFileUrl()) }}
+    {{ dump(content.field_gallery_item_content.0.entity.url) }}
 
 <div{{ attributes.addClass('block') }}>
 
