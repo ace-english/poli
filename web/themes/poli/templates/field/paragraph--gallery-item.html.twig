@@ -32,6 +32,9 @@
     {{ dump(content.field_gallery_item_thumbnail.0.entity.uri.value) }}
     {{ dump(content.field_gallery_item_content['#items'].0.entity.uri) }}
     {{ dump(content.field_gallery_item_content['#items'].0.entity.uri.value) }}
+    {{ content.field_gallery_item_content.0.entity }}
+    {{ dump(content.field_gallery_item_content.0) }}
+    {{ content.field_gallery_item_content.0.entity.createFileUrl() }}
 
  good
     {{ dump(content.field_images) }}
@@ -68,11 +71,13 @@
 #}
 
 
-    {{ dump(content.field_gallery_item_content.0) }}
     {{ dump(content.field_gallery_item_content.0.entity) }}
-    {{ content.field_gallery_item_content.0.entity }}
-
-    {{ content.field_gallery_item_content.0.entity.createFileUrl() }}
+    {% set entity=content.field_gallery_item_content.0.entity %}
+    {{dump(entity)}}
+    {{ dump(entity.filename) }}
+    {{ dump(entity.uri.value) }}
+    {{ dump(entity.createFileUrl()) }}
+    {{ dump(entity.url) }}
 
 <div{{ attributes.addClass('block') }}>
 
