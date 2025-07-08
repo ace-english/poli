@@ -54,22 +54,26 @@ bad
     {{ dump(content.field_images|length) }}
     {{ dump(content.field_images[0]) }}
 
-    {{ dump(content) }}
+ 
+ */
+#}
+
+
+    {{ dump(content.field_gallery_item_content.0.entity) }}
+    {{ dump(content.field_gallery_item_content.0.entity.uri) }}
+    {{ dump(content.field_gallery_item_content.0.entity.uri.value) }}
+    {{ dump(content.field_gallery_item_thumbnail.0.entity) }}
+    {{ dump(content.field_gallery_item_thumbnail.0.entity.uri) }}
+    {{ dump(content.field_gallery_item_thumbnail.0.entity.uri.value) }}
+<div{{ attributes.addClass('block') }}>
 
     {% set item_video_url="/sites/default/files/2025-06/TobaccoPSA_9-24_FINAL_draft.mp4" %}
     {% set item_thumb_url="/sites/default/files/2025-07/tobacco-psa-thumb.png" %}
     {% set item_title="Tobacco PSA" %}
     {% set item_description="PSA shot for Eureka County" %}
- 
   <h2>{{item_title}}</h2>
   <a href="{{item_video_url}}" title="Open video in new tab" target="_blank"><img class="thumbnail" src="{{item_thumb_url}}" alt=""></a>
   <p>{{item_description}}</p>
- */
-#}
-
-
-<div{{ attributes.addClass('block') }}>
-{{content}}
 </div>
 
 
