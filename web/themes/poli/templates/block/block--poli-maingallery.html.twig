@@ -53,6 +53,16 @@ bad
     {{ dump(content.field_images) }}
     {{ dump(content.field_images|length) }}
     {{ dump(content.field_images[0]) }}
+
+
+
+<div>
+  <h2>{{item_title}}</h2>
+  <a href="{{item_video_url}} title="Open video in new tab" target="_blank"><img class="thumbnail" src={{item_thumb_url}} alt=""></a>
+  <p>{{item_description}}</p>
+</div>
+
+
  
  */
 #}
@@ -66,7 +76,9 @@ bad
     <h2{{ title_attributes.addClass('block-title') }}>{{ label }}</h2>
   {% endif %}
   {{ title_suffix }}
-  <div class="poli-gallery photoswipe-gallery">
+  <div class="poli-gallery">
   {{content}}
   </div><!--/.block-content -->
 </div><!--/.block -->
+
+

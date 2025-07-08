@@ -22,49 +22,25 @@
  * - title_suffix: Additional output populated by modules, intended to be
  *   displayed after the main title tag that appears in the template.
 
-
-  
-  {{dump()}}
-</div>
-  <div class="photoswipe-gallery" id="gallery">
-  {% block content %}
-  {{dump()}}
-    {{ content }}
--
-
-
-good:
-    {{ dump(content.field_images) }}
-
-bad
-    {% for image in content.field_images %}
-        {{image}}
-    {% endfor %}
-
-      {% for paragraph in content.field_images if paragraph['#paragraph'] is defined %}
-        {# Access paragraph fields here 
-        {{ paragraph.content }}
-      {% endfor %}
-
- *
- * @see template_preprocess_block()
-
- https://photoswipe.com/data-sources/
-    {{ dump(content.field_images) }}
-    {{ dump(content.field_images|length) }}
-    {{ dump(content.field_images[0]) }}
-
+ bad
  
- */
-#}
-
-
     {{ dump(content.field_gallery_item_content.0.entity) }}
     {{ dump(content.field_gallery_item_content.0.entity.uri) }}
     {{ dump(content.field_gallery_item_content.0.entity.uri.value) }}
     {{ dump(content.field_gallery_item_thumbnail.0.entity) }}
     {{ dump(content.field_gallery_item_thumbnail.0.entity.uri) }}
     {{ dump(content.field_gallery_item_thumbnail.0.entity.uri.value) }}
+
+ good
+    {{ dump(content.field_images) }}
+    {{ dump(content.field_images|length) }}
+    {{ dump(content.field_images[0]) }}
+ 
+ */
+#}
+
+
+    {{ dump(content) }}
 <div{{ attributes.addClass('block') }}>
 
     {% set item_video_url="/sites/default/files/2025-06/TobaccoPSA_9-24_FINAL_draft.mp4" %}
