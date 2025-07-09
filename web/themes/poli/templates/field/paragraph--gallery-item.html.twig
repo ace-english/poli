@@ -1,26 +1,8 @@
 {#
-/**
- * @file
- * Theme override to display a block.
- *
- * Available variables:
- * - plugin_id: The ID of the block implementation.
- * - label: The configured label of the block if visible.
- * - configuration: A list of the block's configuration values.
- *   - label: The configured label for the block.
- *   - label_display: The display settings for the label.
- *   - provider: The module or other provider that provided this block plugin.
- *   - Block plugin specific settings will also be stored here.
- * - content: The content of this block.
- * - attributes: array of HTML attributes populated by modules, intended to
- *   be added to the main container tag of this template.
- *   - id: A valid HTML ID and guaranteed unique.
- * - title_attributes: Same as attributes, except applied to the main title
- *   tag that appears in the template.
- * - title_prefix: Additional output populated by modules, intended to be
- *   displayed in front of the main title tag that appears in the template.
- * - title_suffix: Additional output populated by modules, intended to be
- *   displayed after the main title tag that appears in the template.
+<a href="{{item_video_url}}" title="Open video in new tab" target="_blank"><img class="thumbnail" src="{{item_thumb_url}}" alt=""></a>
+  <p>{{item_description}}</p>
+
+
 
  bad
  
@@ -109,9 +91,17 @@
             {% endfor %}
     
     edit link     <p>url: {{ content.field_gallery_item_content.0["#url"] }}</p>
+
+
+    final:
+        {% set media_entity = content.field_gallery_item_content['#items'].0.entity %}
+        {% set file_entity = media_entity.field_media_video_file.entity %}
+        {% set file_url = file_url(file_entity.uri.value) %}
+        <p> src="{{ file_url }}" </p>
  */
 #}
 
+    {{ dump(content)}}
     {{ dump(content.field_gallery_item_content[0]["#title"]) }}
     <p>entity.getFields()</p>
     {{ dump(content.field_gallery_item_content['#items'].0.entity.getFields()) }}
@@ -136,15 +126,20 @@
     
     
 
-    <div{{ attributes.addClass('block') }}>
+    <div{{ attributes.addClass('block poli-gallery-item') }}>
 
     {% set item_video_url="/sites/default/files/2025-06/TobaccoPSA_9-24_FINAL_draft.mp4" %}
     {% set item_thumb_url="/sites/default/files/2025-07/tobacco-psa-thumb.png" %}
     {% set item_title="Tobacco PSA" %}
     {% set item_description="PSA shot for Eureka County" %}
-  <h2>{{item_title}}</h2>
-  <a href="{{item_video_url}}" title="Open video in new tab" target="_blank"><img class="thumbnail" src="{{item_thumb_url}}" alt=""></a>
-  <p>{{item_description}}</p>
+    <h2>{{item_title}}</h2>
+   <video width="1280" height="720" controls>
+        <source src="{{ file_url }}" type="video/mp4">
+        Your browser does not support the video tag. Contact for examples of work
+    </video> 
+    {{item_description}}
+
+  
 </div>
 
 
