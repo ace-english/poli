@@ -68,6 +68,9 @@
     {{ dump(content.field_gallery_item_content._entity) }}
     {{ dump(content.field_gallery_item_content.entity) }}
     {{ dump(content.field_media.0.entity.field_media_file.entity.uri.value) }}
+    
+    {{ file_url(content.field_gallery_item_content['#items'].0.entity) }}
+    <p>file_url: {{ file_url(content.field_gallery_item_content.0) }}</p>
 
 
  good
@@ -109,7 +112,6 @@
 
     {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
     {{ dump(content.field_gallery_item_content) }} 
-    <p>file_url: {{ file_url(content.field_gallery_item_content.0) }}</p>
     
 
     <div{{ attributes.addClass('block') }}>
