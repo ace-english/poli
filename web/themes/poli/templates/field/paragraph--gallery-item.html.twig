@@ -116,9 +116,17 @@
 #}
 
     {{ dump(content.field_gallery_item_content) }} 
-    {{ dump(content.field_gallery_item_content[0]) }}
     {{ dump(content.field_gallery_item_content['#items']) }}
     {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
+
+<p>the good one</p>
+    {{ dump(content.field_gallery_item_content[0]) }}
+    <p> new ones</p>
+    {{ dump(content.field_gallery_item_content[0]["#title"]) }}
+    {{ dump(content.field_gallery_item_content[0]["#url"]) }}
+
+    
+    
     
 
     <div{{ attributes.addClass('block') }}>
