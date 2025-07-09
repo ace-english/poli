@@ -64,6 +64,11 @@
         <p>content.0.entity: {{ content.field_gallery_item_content.0.entity }}</p>
         <p>content._entity: {{ content.field_gallery_item_content._entity }}</p>
         <p>uri value: {{ content.field_media.0.entity.field_media_file.entity.uri.value }}</p>
+        
+    {{ (content.field_gallery_item_content['#items'].0.entity) }}
+    {{ (content.field_gallery_item_content['#items']) }}
+    {{ (content.field_gallery_item_content[0]) }}
+    {{ (content.field_gallery_item_content) }} 
 
     {{ dump(content.field_gallery_item_content._entity) }}
     {{ dump(content.field_gallery_item_content.entity) }}
@@ -111,13 +116,9 @@
 #}
 
     {{ dump(content.field_gallery_item_content) }} 
-    {{ (content.field_gallery_item_content) }} 
     {{ dump(content.field_gallery_item_content[0]) }}
-    {{ (content.field_gallery_item_content[0]) }}
     {{ dump(content.field_gallery_item_content['#items']) }}
-    {{ (content.field_gallery_item_content['#items']) }}
     {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
-    {{ (content.field_gallery_item_content['#items'].0.entity) }}
     
 
     <div{{ attributes.addClass('block') }}>
