@@ -89,6 +89,7 @@
     {{ dump(content.field_images) }}
     {{ dump(content.field_images[0]) }}
     {{ dump(content.field_images|length) }}
+    {{ dump(content.field_gallery_item_content[0]["#url"]) }}  
     
     finds .mp4
 
@@ -111,7 +112,9 @@
 #}
 
     {{ dump(content.field_gallery_item_content[0]["#title"]) }}
-    {{ dump(content.field_gallery_item_content[0]["#url"]) }}  
+    {{ dump(content.field_gallery_item_content[0]._entity) }}
+    <p>entity</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
     <p>the good one</p>
     {{ dump(content.field_gallery_item_content[0]) }}
 
