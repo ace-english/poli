@@ -73,6 +73,22 @@
     {{ dump(content.field_images[0]) }}
     {{ dump(content.field_images|length) }}
     {{ dump(content.field_gallery_item_content[0]["#url"]) }}  
+
+    <p>uri I hope: {{content.field_gallery_item_content[0]["#title"]}}</p>
+    <p>"url":{{content.field_gallery_item_content[0]["#url"]}}</p>
+    <p>file_url{{file_url(content.field_gallery_item_content[0]["#title"])}}</p>
+
+    {{ dump(content.field_gallery_item_content[0]["#title"]) }}
+    <p>entity.getFields()</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.getFields()) }}
+    <p>field_media_video_file</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.field_media_video_file) }}
+    <p>field_media_video_file entity</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.field_media_video_file.entity) }}
+    <p>bundle</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.bundle()) }}
+    <p>the good one</p>
+    {{ dump(content.field_gallery_item_content[0]) }}
     
     finds .mp4
 
@@ -102,29 +118,10 @@
 #}
 
     {{ dump(content)}}
-    {{ dump(content.field_gallery_item_content[0]["#title"]) }}
-    <p>entity.getFields()</p>
-    {{ dump(content.field_gallery_item_content['#items'].0.entity.getFields()) }}
-    <p>field_media_video_file</p>
-    {{ dump(content.field_gallery_item_content['#items'].0.entity.field_media_video_file) }}
-    <p>field_media_video_file entity</p>
-    {{ dump(content.field_gallery_item_content['#items'].0.entity.field_media_video_file.entity) }}
-    <p>bundle</p>
-    {{ dump(content.field_gallery_item_content['#items'].0.entity.bundle()) }}
-    <p>the good one</p>
-    {{ dump(content.field_gallery_item_content[0]) }}
-
-    <p>uri I hope: {{content.field_gallery_item_content[0]["#title"]}}</p>
-    <p>"url":{{content.field_gallery_item_content[0]["#url"]}}</p>
-    <p>file_url{{file_url(content.field_gallery_item_content[0]["#title"])}}</p>
 
     {% set media_entity = content.field_gallery_item_content['#items'].0.entity %}
     {% set file_entity = media_entity.field_media_video_file.entity %}
     {% set file_url = file_url(file_entity.uri.value) %}
-    <p> src="{{ file_url }}" </p>
-
-    
-    
 
     <div{{ attributes.addClass('block poli-gallery-item') }}>
 
@@ -132,12 +129,12 @@
     {% set item_thumb_url="/sites/default/files/2025-07/tobacco-psa-thumb.png" %}
     {% set item_title="Tobacco PSA" %}
     {% set item_description="PSA shot for Eureka County" %}
-    <h2>{{item_title}}</h2>
+    <h2>{{content.field_title}}</h2>
    <video width="1280" height="720" controls>
         <source src="{{ file_url }}" type="video/mp4">
         Your browser does not support the video tag. Contact for examples of work
     </video> 
-    {{item_description}}
+    {{content.field_description}}
 
   
 </div>
