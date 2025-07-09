@@ -57,6 +57,13 @@
         {{ dump(content.field_gallery_item_content.0["#url"]) }}
         {{ dump(content.field_gallery_item_content.0["#url"]._entity) }}
         {{ dump(content.field_gallery_item_content.0["#url"].value) }}
+        
+        <p>file_url: {{ file_url(content.field_gallery_item_content.0) }}</p>
+        <p>content.0: {{ content.field_gallery_item_content.0 }}</p>
+        <p>content.0._entity: {{ content.field_gallery_item_content.0._entity }}</p>
+        <p>content.0.entity: {{ content.field_gallery_item_content.0.entity }}</p>
+        <p>content._entity: {{ content.field_gallery_item_content._entity }}</p>
+        <p>uri value: {{ content.field_media.0.entity.field_media_file.entity.uri.value }}</p>
 
 
  good
@@ -102,12 +109,6 @@
     {{ dump(content.field_gallery_item_content.entity) }}
     {{ dump(content.field_media.0.entity.field_media_file.entity.uri.value) }}
     
-    <p>file_url: {{ file_url(content.field_gallery_item_content.0) }}</p>
-    <p>content.0: {{ content.field_gallery_item_content.0 }}</p>
-    <p>content.0._entity: {{ content.field_gallery_item_content.0._entity }}</p>
-    <p>content.0.entity: {{ content.field_gallery_item_content.0.entity }}</p>
-    <p>content._entity: {{ content.field_gallery_item_content._entity }}</p>
-    <p>uri value: {{ content.field_media.0.entity.field_media_file.entity.uri.value }}</p>
 
     <div{{ attributes.addClass('block') }}>
 
