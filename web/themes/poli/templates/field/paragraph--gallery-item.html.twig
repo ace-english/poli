@@ -46,6 +46,7 @@
     {{ dump(content.field_gallery_item_content.0.filename["#url"]) }}
     {{ dump(content.field_gallery_item_content.0.entity) }}
     {{ dump(content.field_gallery_item_content.0.url) }}
+    {{ dump(content.field_gallery_item_content[0]._entity) }}
 
 
     crashed ?????
@@ -112,9 +113,8 @@
 #}
 
     {{ dump(content.field_gallery_item_content[0]["#title"]) }}
-    {{ dump(content.field_gallery_item_content[0]._entity) }}
-    <p>entity</p>
-    {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
+    <p>entity.getFields()</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.getFields()) }}
     <p>the good one</p>
     {{ dump(content.field_gallery_item_content[0]) }}
 
