@@ -79,21 +79,16 @@
 
 
  good
-    {{ dump(content.field_images) }}
-    {{ dump(content.field_images|length) }}
-    {{ dump(content.field_images[0]) }}
-    {{ dump(content.field_gallery_item_thumbnail) }}
     {{ dump(content.field_gallery_item_content) }}
-    {{ dump(content.field_gallery_item_content[0]) }}
     {{ dump(content.field_gallery_item_content.0) }}
+    {{ dump(content.field_gallery_item_content.0["#url"]) }}
     {{ dump(content.field_gallery_item_content['#items']) }}
     {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
-    {{ dump(content.field_gallery_item_thumbnail) }}
-    {{ dump(content.field_gallery_item_content) }}
     {{ dump(content.field_gallery_item_content[0]) }}
-    {{ dump(content.field_gallery_item_content.0) }}
-    {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
-    {{ dump(content.field_gallery_item_content.0["#url"]) }}
+    {{ dump(content.field_gallery_item_thumbnail) }}
+    {{ dump(content.field_images) }}
+    {{ dump(content.field_images[0]) }}
+    {{ dump(content.field_images|length) }}
     
     finds .mp4
 
@@ -115,17 +110,14 @@
  */
 #}
 
-    {{ dump(content.field_gallery_item_content) }} 
-    {{ dump(content.field_gallery_item_content['#items']) }}
-    {{ dump(content.field_gallery_item_content['#items'].0.entity) }}
-
-<p>the good one</p>
-    {{ dump(content.field_gallery_item_content[0]) }}
-    <p> new ones</p>
     {{ dump(content.field_gallery_item_content[0]["#title"]) }}
-    {{ dump(content.field_gallery_item_content[0]["#url"]) }}
+    {{ dump(content.field_gallery_item_content[0]["#url"]) }}  
+    <p>the good one</p>
+    {{ dump(content.field_gallery_item_content[0]) }}
 
-    
+    <p>uri I hope: {{content.field_gallery_item_content[0]["#title"]}}</p>
+    <p>"url":{{content.field_gallery_item_content[0]["#url"]}}</p>
+    <p>file_url{{file_url(content.field_gallery_item_content[0]["#title"])}}</p>
     
     
 
