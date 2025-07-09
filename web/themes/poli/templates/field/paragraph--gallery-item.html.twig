@@ -117,18 +117,12 @@
  */
 #}
 
-    {{ dump(content)}}
 
     {% set media_entity = content.field_gallery_item_content['#items'].0.entity %}
     {% set file_entity = media_entity.field_media_video_file.entity %}
     {% set file_url = file_url(file_entity.uri.value) %}
 
     <div{{ attributes.addClass('block poli-gallery-item') }}>
-
-    {% set item_video_url="/sites/default/files/2025-06/TobaccoPSA_9-24_FINAL_draft.mp4" %}
-    {% set item_thumb_url="/sites/default/files/2025-07/tobacco-psa-thumb.png" %}
-    {% set item_title="Tobacco PSA" %}
-    {% set item_description="PSA shot for Eureka County" %}
     <h2>{{content.field_title}}</h2>
    <video width="1280" height="720" controls>
         <source src="{{ file_url }}" type="video/mp4">
