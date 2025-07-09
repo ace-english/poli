@@ -115,6 +115,10 @@
     {{ dump(content.field_gallery_item_content[0]["#title"]) }}
     <p>entity.getFields()</p>
     {{ dump(content.field_gallery_item_content['#items'].0.entity.getFields()) }}
+    <p>field_media_video_file</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.field_media_video_file) }}
+    <p>bundle</p>
+    {{ dump(content.field_gallery_item_content['#items'].0.entity.bundle()) }}
     <p>the good one</p>
     {{ dump(content.field_gallery_item_content[0]) }}
 
