@@ -9,7 +9,7 @@ dependencies:
     - poli
 id: poli_main_menu
 theme: poli
-region: primary_menu
+region: header_bottom
 weight: -12
 provider: null
 plugin: 'system_menu_block:main'

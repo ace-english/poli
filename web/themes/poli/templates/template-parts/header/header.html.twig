@@ -6,9 +6,14 @@
           {{ page.header }}
         </div> <!--/.site-branding -->
       {% endif %}
-      {% if page.primary_menu or page.search_box %}
+      {% if page.header_bottom or page.search_box %}
       <div class="header">
-        {{content}}
+        {% if page.header_bottom %}
+          {% include '@poli/template-parts/header/header_bottom.html.twig' %}
+        {% endif %} <!--  end if for header_bottom -->
+        {% if page.search_box %}
+          {% include '@poli/template-parts/header/search.html.twig' %}
+        {% endif %}
       </div> <!-- /.header -->
     {% endif %}
     </div><!-- /header-container -->
