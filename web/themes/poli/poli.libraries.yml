@@ -10,7 +10,6 @@ global-styling:
       css/core.css: {}
       css/hero.css: {}
       css/gallery.css: {}
-      css/menu.css: {}
       css/block.css: {}
       css/font-icon.css: {}
       css/header.css: {}

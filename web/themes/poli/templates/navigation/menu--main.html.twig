@@ -36,7 +36,6 @@
   {% if items %}
     {% if menu_level == 0 %}
     <div class="primary-menu-wrapper">
-	  <div class="menu-wrap">
 		<div class="close-mobile-menu" aria-label="Close Main Menu"><i class="icon-close"></i></div>
       <ul{{ attributes.addClass('menu') }}>
     {% else %}
@@ -63,7 +62,7 @@
     </ul>
     
     {% if menu_level == 0 %}
-      </div></div>
+      </div>
     {% endif %}
   {% endif %}
 {% endmacro %}
