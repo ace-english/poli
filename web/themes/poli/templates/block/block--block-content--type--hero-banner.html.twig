@@ -26,13 +26,15 @@
  */
 #}
 <div{{ attributes.addClass('block') }}>
-  <div class="block-content hero-banner">
   {% block content %}
+  <div class="block-content hero-banner desktop-only">
   {{content.field_background_media}}
-  <div class="shadowbox">
+  <div class="shadowbox desktop">
       <h1 id="hero-title">{{ content.field_main_text }}</h1>
       <div id="hero-subtitle">{{content.field_secondary_text}}</div>
-    </div>
+  </div>
+  <div class="mobile-only">
+  </div>
   {% endblock %}
   </div><!--/.block-content -->
 </div><!--/.block -->
