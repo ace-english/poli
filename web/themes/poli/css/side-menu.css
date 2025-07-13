@@ -1,4 +1,4 @@
-.side-menu{
+.side-menu .menu{
     height: 100%;
     position: fixed;
     top: 0;
@@ -7,6 +7,8 @@
     z-index: 100;
 }
 
+#block-poli-main-menu,
+#block-poli-main-menu .primary-menu-wrapper,
 .block-region.region-side-menu {
     height: 100%;
   }
@@ -14,7 +16,7 @@
 .side-menu  #block-poli-main-menu ul.menu{
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 100vh;
     justify-content: space-around;
     padding: 150px 42px 200px;
 
@@ -24,12 +26,6 @@
     margin: auto; 
     display: flex;
     align-items: center;
-  }
-
-#block-poli-main-menu,
-#block-poli-main-menu .primary-menu-wrapper
- {
-    height: 100%;
   }
 
 /* function for collapsing children on hover
