@@ -80,7 +80,8 @@ body {
   height: 120px;
 }
 
-#block-poli-main-menu > .menu {
+#block-poli-main-menu > .menu,
+.primary-menu-wrapper > .menu {
   background-color: #140a17c4;
 }
 
@@ -88,5 +89,4 @@ body {
 
 footer{
   background-color: var(--burnt-wine);
-  color: ;
 }
