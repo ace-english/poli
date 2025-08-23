@@ -13,6 +13,16 @@
   --color-heading: #cec3d2ff;
   
 }
+
+@font-face {
+  font-family: 'FacultyGlyphic';
+  src: url("../fonts/FacultyGlyphic-Regular.ttf");
+}
+
+@font-face {
+  font-family: 'ViaodaLibre';
+  src: url("../fonts/ViaodaLibre.ttf");
+}
 /* Default box sizing.
 ---------------------------------------- */
 *,
