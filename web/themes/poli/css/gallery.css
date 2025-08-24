@@ -9,3 +9,19 @@
     max-height: 300px;
     width: auto;
 }
+
+.poli-gallery-item .row video {
+    width: 65%;
+    aspect-ratio: 16 / 9;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.poli-gallery-item .row .field--name-field-description{
+    text-align: right;
+    flex-grow: 1;
+}
+
+.poli-gallery-item .row p {
+    text-align: right;
+}
