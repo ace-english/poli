@@ -90,3 +90,20 @@ body {
 footer{
   background-color: var(--burnt-wine);
 }
+
+/* headers */
+
+.block-title{
+  border-bottom-color: #f3d8ff75;
+  width: 96%;
+  border-bottom: 1px solid;
+  font-family: "FacultyGlyphic";
+  font-size: 3em;
+  margin-left: 2%;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6{
+  font-family: "FacultyGlyphic";
+
+}

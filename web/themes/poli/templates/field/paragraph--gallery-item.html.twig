@@ -124,11 +124,13 @@
 
     <div{{ attributes.addClass('block poli-gallery-item') }}>
     <h2>{{content.field_title}}</h2>
+    <div class="row">
    <video width="1280" height="720" controls>
         <source src="{{ file_url }}" type="video/mp4">
         Your browser does not support the video tag. Contact for examples of work
     </video> 
     {{content.field_description}}
+    </div>
 
   
 </div>
