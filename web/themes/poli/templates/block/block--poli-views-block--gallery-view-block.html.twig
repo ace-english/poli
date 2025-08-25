@@ -32,9 +32,18 @@
 #}
 {{dump(content["#view"])}}
 {{dump(content["#view"].rows)}}
+getRows
+{{ dump(content["#view"].getRows()) }}
+result
+{{ dump(content["#view"].result) }}
+data
+{{ dump(content["#view"].data) }}
+items
+{{ dump(content["#view"].items) }}
+
 <div class="row">
-{#}
-    {{ for row in content["#view"].rows }}
+
+    {{ for row in content["#view"].result }}
         <details>
             row.title{{row.title}}
             <summary>
@@ -42,7 +51,7 @@
             </summary>
         </details>
     {{endfor}}
-    #}
+    
 </div>
 
 
