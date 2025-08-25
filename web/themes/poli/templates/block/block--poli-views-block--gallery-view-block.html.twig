@@ -23,9 +23,16 @@
  *   displayed after the main title tag that appears in the template.
  
  */
+ 
+ bad
+    
+    row in content["#view"].rows
+
+
 #}
 {{dump(content["#view"])}}
 <div class="row">
+{#}
     {{ for row in content["#view"].rows }}
         <details>
             row.title{{row.title}}
@@ -34,6 +41,7 @@
             </summary>
         </details>
     {{endfor}}
+    #}
 </div>
 
 
