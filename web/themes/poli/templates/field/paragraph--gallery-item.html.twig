@@ -129,6 +129,9 @@
     {% set file_entity = media_entity.field_media_video_file.entity %}
     {% set file_url = file_url(file_entity.uri.value) %}
 
+    {% set mtype = "video/mp4" %}
+
+    {#}
     {% if 'mp4' in file_url %}
         {% set mtype = "video/mp4" %}
     {% if 'mov' in file_url %}
@@ -139,6 +142,8 @@
         {% set mtype = "video/ogg" %}
     {% if 'mkv' in file_url %}
         {% set mtype = "video/x-matroska" %}
+
+        #}
 
     <div{{ attributes.addClass('block poli-gallery-item') }}>
     <h2>{{content.field_title}}</h2>
