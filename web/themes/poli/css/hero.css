@@ -15,8 +15,20 @@
     clip-path: polygon(0 0,calc(100% - var(--p)) 0,100% 100%,0 100%);
 }
 
+.site-name,
+#hero-subtitle{
+  font-family: "Pathway Gothic One", sans-serif;
+  font-size: 47px;
+}
+
+.page-title{
+  text-decoration: underline;
+  text-decoration-color: var(--lilac-purple);
+  font-family: "Pathway Gothic One", sans-serif;
+}
+
 .hero-banner #hero-title{
-      font-size:9em;  
+      font-size:7em;  
       line-height: 213px;
       margin-bottom: -51px;
       color: #ffffff9c;

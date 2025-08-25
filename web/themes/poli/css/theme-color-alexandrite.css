@@ -15,6 +15,16 @@
   --black: #000000ff;
   
 }
+
+@font-face {
+  font-family: 'FacultyGlyphic';
+  src: url("../fonts/FacultyGlyphic-Regular.ttf");
+}
+
+@font-face {
+  font-family: 'ViaodaLibre';
+  src: url("../fonts/ViaodaLibre.otf");
+}
   
 .pathway-gothic-one-regular {
   font-family: "Pathway Gothic One", sans-serif;
@@ -36,19 +46,6 @@
   font-style: normal;
 }
 */
-
-.site-name,
-#hero-title,
-#hero-subtitle{
-  font-family: "Pathway Gothic One", sans-serif;
-  font-size: 47px;
-}
-
-.page-title{
-  text-decoration: underline;
-  text-decoration-color: var(--lilac-purple);
-  font-family: "Pathway Gothic One", sans-serif;
-}
 
 /* body */
 
