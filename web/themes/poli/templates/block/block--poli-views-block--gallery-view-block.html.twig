@@ -24,20 +24,17 @@
  
  */
 #}
-
-Content:
-{{dump(content)}}
-Content[1]
-{{dump(content[1])}}
-dump
-{{dump()}}
-<details>
-Gallery1
-<summary>
-gallery 1 images
-{{content}}
-</summary>
-</details>
+{{dump(content["#view"])}}
+<div class="row">
+    {{ for row in content["#view"].rows }}
+        <details>
+            row.title{{row.title}}
+            <summary>
+                {{row}}
+            </summary>
+        </details>
+    {{endfor}}
+</div>
 
 
 
