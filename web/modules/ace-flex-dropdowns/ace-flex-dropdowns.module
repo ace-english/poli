@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Provides accordion style options for Views.
+ */
+
+function caltrans_views_accordion_theme(){
+    return [
+        'caltrans_views_accordion_theme' => [
+          'variables' => [
+          ]
+        ]
+    ];
+}

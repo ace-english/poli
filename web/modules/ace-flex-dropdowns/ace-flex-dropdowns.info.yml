@@ -1,0 +1,7 @@
+name: Caltrans Accordion View
+type: module
+description: 'Provides a View display style that renders a list of accordions.'
+package: Views
+core_version_requirement: ^8 || ^9 || ^10
+dependencies:
+  - core:views

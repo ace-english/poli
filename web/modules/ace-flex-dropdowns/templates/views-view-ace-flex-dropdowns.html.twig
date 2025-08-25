@@ -1,0 +1,123 @@
+{#
+/**
+ * Default theme implementation for Views to output an accordion list.
+ *
+ * Available variables:
+ * - options: View plugin style options:
+ *   - classes: CSS classes
+ *
+ * @see template_preprocess_views_view_caltrans_views_accordion()
+ *
+ * @ingroup themeable
+ */
+
+ 
+bad
+    {{dump(item.entity)}}
+    {{dump(item["_entity"])}}
+    {{dump(item._entity.values)}}
+    {{dump(item._entity["#values"])}}
+    {{dump(item._entity.#values)}}
+    {{dump(item._entity["values"])}}
+    {{dump(item._entity.values)}}
+    {{dump(item._entity -> values)}}
+    {{dump(values)}}
+    {{dump(item.entity.field_news_image)}}
+    {{dump(item.entity.field_news_image.value)}}
+    {{dump(item._entity["field_news_image"])}}
+    {{item._entity|field_news_image.value}}
+    {{item._entity|field_news_image}}
+    {{item._entity.field_news_image.value}}
+    {{item.field_news_image}}
+    {{field_news_image}}
+    {{ content["field_news_image"] }}
+    {{dump(item|keys)}}
+    row['#node']['#values']
+    row.node.values
+    {{dump(row[0])}}
+    {{dump(row["field_news_image"])}}
+    {{dump(row.field_news_image)}}
+    {{dump(row.entity.field_news_image)}}
+    {{dump(row._entity.field_news_image)}}
+
+    
+    {{dump(row[#node])}}
+    {{dump(row.#node)}}{{dump(row[0])}}
+    {{dump(row.0)}}
+    {{dump(row["field_news_image"])}}
+    {{dump(row.field_news_image)}}
+    {{dump(row.entity.field_news_image)}}
+    {{dump(row._entity.field_news_image)}}
+    {{dump(row["#node"]["#values"])}}
+    {{dump(row["#node"][#values])}}
+    {{dump(row["#node"].values)}}
+    {{dump(row["#node"].#values)}}
+    {{dump(row.entity)}}
+    {{dump(row._entity)}}
+    {{dump(row["#node"].title)}}
+    {{dump(row["#node"][title])}}
+    {{dump(row["#node"].getValue("title"))}}
+    {{dump(row["#node"]["title"])}}
+    {{dump(row.content['#node'].0.nid|raw)}}
+    {{dump(row['#node']["field_news_detail"])}}
+    {{dump(row['#node']["values"])}}
+        {{$keys = row["#node"]|keys}}
+      {{ row["#node"].fields }}
+      {{ row["#node"].field }}
+      {{ row["#node"].field_name }}
+      {{ row["#node"].field_news_detail }}
+      {{ row["#node"] }}
+    {{dump(row._entity)}}
+    {{dump(row.content)}}
+    {{dump(row.field_name)}}
+    {{dump(row["#node"][title])}}
+    {{dump(row["#node"]["title"])}}
+    {{dump(row["#node"][0])}}
+    {{dump(node)}}
+    {{dump(row["#node"]["#values"])}}
+    {{dump(row["#node"]["values"])}}
+    {{dump(row.content.title)}}
+    {{dump(row["#node"][#values])}}
+    {{dump(row["#node"].values)}}
+    {{dump(row.content)}}
+      {{row.node.title}}
+      {{row.title}}
+    {{row["#node"]}}
+
+
+
+good
+    {{ row }}
+    {{dump(row)}}
+    {{dump(row|keys)}}
+    {{dump(row["#node"])}}
+    {{dump(row["#node"]|keys)}}
+    {{dump(row["#node"].title)}}
+    
+
+
+    does not use fields!! needs to
+    node > values
+    
+      
+      $field = $form_state->getFormObject()->getEntity();
+      $field_name = $field->getName();
+      print $field_name;
+      
+
+#}
+{% if title %}
+  <h3 class="">{{ title }}</h3>
+{% endif %}
+<div class="ace-flex-dropdowns">
+{% for row in rows %}
+    <details>
+      {{row["#node"].title.value}}
+      {{title}}
+      {{row["#row"]._entity.title.value}}
+      <summary>
+        {{row}}
+      </summary>
+    </details>
+{% endfor %}
+</div>
