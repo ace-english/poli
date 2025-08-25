@@ -43,6 +43,7 @@ items
 
 <div class="row">
 
+{#
     {{ for row in content["#view"].result }}
         <details>
             row.title{{row.title}}
@@ -51,6 +52,7 @@ items
             </summary>
         </details>
     {{endfor}}
+    #}
     
 </div>
 
