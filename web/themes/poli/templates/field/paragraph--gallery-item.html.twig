@@ -115,6 +115,12 @@
         {% set file_url = file_url(file_entity.uri.value) %}
         <p> src="{{ file_url }}" </p>
  */
+
+
+  <source src="video.mp4" type="video/mp4">
+  <source src="video.webm" type="video/webm">
+  <source src="video.ogg" type="video/ogg">
+
 #}
 
 
@@ -122,11 +128,20 @@
     {% set file_entity = media_entity.field_media_video_file.entity %}
     {% set file_url = file_url(file_entity.uri.value) %}
 
+    {% if 'mp4' in file_url %}
+        {% set type = "video/mp4" %}
+    {% if 'webm' in file_url %}
+        {% set type = "video/webm" %}
+    {% if 'ogg' in file_url %}
+        {% set type = "video/ogg" %}
+    {% if 'mkv' in file_url %}
+        {% set type = "video/x-matroska" %}
+
     <div{{ attributes.addClass('block poli-gallery-item') }}>
     <h2>{{content.field_title}}</h2>
     <div class="row">
    <video controls>
-        <source src="{{ file_url }}" type="video/mp4">
+        <source src="{{ file_url }}" type={{type}}>
         Your browser does not support the video tag. Contact for examples of work
     </video> 
     {{content.field_description}}
