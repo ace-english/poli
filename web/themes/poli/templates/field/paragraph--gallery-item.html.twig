@@ -121,6 +121,7 @@
   <source src="video.webm" type="video/webm">
   <source src="video.ogg" type="video/ogg">
 
+        <!-- detected filetype: {{mtype}} -->
 #}
 
 
@@ -138,7 +139,6 @@
         {% set mtype = "video/ogg" %}
     {% if 'mkv' in file_url %}
         {% set mtype = "video/x-matroska" %}
-        <!-- detected filetype: {{mtype}} -->
 
     <div{{ attributes.addClass('block poli-gallery-item') }}>
     <h2>{{content.field_title}}</h2>
