@@ -55,10 +55,11 @@ good
         <details>
             {#row.title{{row.title}}#}
             <summary>
-                 {{ row._entity.field_title.value }}
+                 {{ dump(row._entity.field_title.value) }}
             </summary>
+            getFields
             {{ dump(row._entity.getFields()) }}
-            {{ row._entity.field_images|render }}
+            {{ dump(row._entity.field_images }}
         </details>
     {% endfor %}
     
