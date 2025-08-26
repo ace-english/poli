@@ -29,10 +29,13 @@
     {{ dump(content["#view"].getRows()) }}
     {{ dump(content["#view"].data) }}
     {{ dump(content["#view"].items) }}
+    {{ dump(row.entity) }}
+    {{ dump(row.nid) }}
 
 good
     {{dump(content["#view"])}}
     {{ dump(content["#view"].result) }}
+    {{ dump(row._entity) }}
 
 
 #}
@@ -40,9 +43,9 @@ good
 
 <div class="row">
 {% for row in content["#view"].result %}
-    {{ dump(row.entity) }}
     {{ dump(row._entity) }}
-    {{ dump(row.nid) }}
+    {{ row._entity}}
+    
 {% endfor %}
 {#
     {% for row in content["#view"].result %}
