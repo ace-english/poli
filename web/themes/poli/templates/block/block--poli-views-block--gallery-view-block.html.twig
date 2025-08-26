@@ -47,16 +47,16 @@ good
     {{ row._entity}}
     
 {% endfor %}
-{#
+
     {% for row in content["#view"].result %}
         <details>
-            {#row.title{{row.title}}
+            {#row.title{{row.title}}#}
             <summary>
-                {{row}}
+                {{row._entity.title}}
             </summary>
         </details>
     {% endfor %}
-    #}
+    
     
 </div>
 
