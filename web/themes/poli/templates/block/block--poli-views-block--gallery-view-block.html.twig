@@ -36,6 +36,7 @@ good
     {{dump(content["#view"])}}
     {{ dump(content["#view"].result) }}
     {{ dump(row._entity) }}
+    
 
 
 #}
@@ -47,8 +48,10 @@ good
         <details>
             {#row.title{{row.title}}#}
             <summary>
-                {{dump(row._entity)}}
+                 {{ dump(row._entity.title.value) }}
             </summary>
+            {{dump(row._entity)}}
+            {{dump(row._entity.values)}}
         </details>
     {% endfor %}
     
