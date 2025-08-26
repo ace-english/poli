@@ -39,7 +39,11 @@ good
 {{ dump(content["#view"].result) }}
 
 <div class="row">
-
+{% for row in content["#view"].result %}
+    {{ dump(row.entity) }}
+    {{ dump(row._entity) }}
+    {{ dump(row.nid) }}
+{% endfor %}
 {#
     {% for row in content["#view"].result %}
         <details>
