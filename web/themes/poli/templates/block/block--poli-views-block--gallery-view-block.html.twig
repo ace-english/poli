@@ -44,7 +44,9 @@ good
     {{ dump(content["#view"].result) }}
     {{ dump(row._entity) }}
     
-
+unknown
+            {{ dump(row._entity.field_images }}
+                 {{ dump(row._entity.field_title.value) }}
 
 #}
 {{ dump(content["#view"].result) }}
@@ -55,11 +57,9 @@ good
         <details>
             {#row.title{{row.title}}#}
             <summary>
-                 {{ dump(row._entity.field_title.value) }}
             </summary>
             getFields
             {{ dump(row._entity.getFields()) }}
-            {{ dump(row._entity.field_images }}
         </details>
     {% endfor %}
     
