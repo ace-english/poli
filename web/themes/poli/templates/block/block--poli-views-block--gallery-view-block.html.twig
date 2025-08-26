@@ -41,14 +41,14 @@ good
 <div class="row">
 
 
-    {{ for row in content["#view"].result }}
+    {% for row in content["#view"].result %}
         <details>
             {#row.title{{row.title}}#}
             <summary>
                 {{row}}
             </summary>
         </details>
-    {{endfor}}
+    {% endfor %}
     
     
 </div>
