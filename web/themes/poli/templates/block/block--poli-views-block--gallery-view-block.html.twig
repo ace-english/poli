@@ -37,7 +37,8 @@
     {{ dump(row._entity.title.["#values"]) }}
     {{dump(row._entity.values)}}
     {{ dump(row._entity|keys) }}
-            {{ dump(row._entity._entityStorages) }}
+    {{ dump(row._entity._entityStorages) }}
+    {{row._entity.field_images}} 
 
 good
     {{dump(content["#view"])}}
@@ -45,7 +46,6 @@ good
     {{ dump(row._entity) }}
     
 unknown
-            {{ dump(row._entity.field_images }}
                  {{ dump(row._entity.field_title.value) }}
 
 #}
@@ -55,13 +55,18 @@ unknown
 
     {% for row in content["#view"].result %}
         <details>
-            {#row.title{{row.title}}#}
+            Title?
+            {{ dump(row._entity.field_title.value) }}
             <summary>
             </summary>
             getFields
             {{ dump(row._entity.getFields()) }}
             field_images
-            {{row._entity.field_images}}
+            {{ dump(attribute(row._entity, 'field_images')) }}
+            {{ attribute(row._entity, 'field_images').value }}
+            {{ drupal_field('field_images', row._entity) }}
+            {{ dump(row._entity.get('field_images').getValue()) }}
+            {{ dump(row._entity.get('field_images')) }}
         </details>
     {% endfor %}
     
