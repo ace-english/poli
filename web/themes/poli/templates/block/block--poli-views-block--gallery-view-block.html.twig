@@ -37,6 +37,7 @@
     {{ dump(row._entity.title.["#values"]) }}
     {{dump(row._entity.values)}}
     {{ dump(row._entity|keys) }}
+            {{ dump(row._entity._entityStorages) }}
 
 good
     {{dump(content["#view"])}}
@@ -54,12 +55,10 @@ good
         <details>
             {#row.title{{row.title}}#}
             <summary>
-                 {{ dump(row._entity._entityStorages.field_title) }}
+                 {{ row._entity.field_title.value }}
             </summary>
-            
             {{ dump(row._entity.getFields()) }}
-            {{ dump(row._entity._entityStorages) }}
-            
+            {{ row._entity.field_images|render }}
         </details>
     {% endfor %}
     
