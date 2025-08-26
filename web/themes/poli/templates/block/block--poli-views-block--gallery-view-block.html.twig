@@ -25,34 +25,31 @@
  */
  
  bad
-    
     row in content["#view"].rows
+    {{ dump(content["#view"].getRows()) }}
+    {{ dump(content["#view"].data) }}
+    {{ dump(content["#view"].items) }}
+
+good
+    {{dump(content["#view"])}}
+    {{ dump(content["#view"].result) }}
 
 
 #}
-{{dump(content["#view"])}}
-{{dump(content["#view"].rows)}}
-getRows
-{{ dump(content["#view"].getRows()) }}
-result
 {{ dump(content["#view"].result) }}
-data
-{{ dump(content["#view"].data) }}
-items
-{{ dump(content["#view"].items) }}
 
 <div class="row">
 
-{#
+
     {{ for row in content["#view"].result }}
         <details>
-            row.title{{row.title}}
+            {#row.title{{row.title}}#}
             <summary>
                 {{row}}
             </summary>
         </details>
     {{endfor}}
-    #}
+    
     
 </div>
 
