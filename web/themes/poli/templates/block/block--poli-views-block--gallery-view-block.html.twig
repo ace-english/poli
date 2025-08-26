@@ -47,6 +47,9 @@ good
     
 unknown
                  {{ dump(row._entity.field_title.value) }}
+            {{ drupal_field('field_images', row._entity) }}
+            {{ dump(row._entity.get('field_images').getValue()) }}
+            {{ dump(row._entity.get('field_images')) }}
 
 #}
 {{ dump(content["#view"].result) }}
@@ -64,9 +67,6 @@ unknown
             field_images
             {{ dump(attribute(row._entity, 'field_images')) }}
             {{ attribute(row._entity, 'field_images').value }}
-            {{ drupal_field('field_images', row._entity) }}
-            {{ dump(row._entity.get('field_images').getValue()) }}
-            {{ dump(row._entity.get('field_images')) }}
         </details>
     {% endfor %}
     
