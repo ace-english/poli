@@ -42,17 +42,12 @@ good
 {{ dump(content["#view"].result) }}
 
 <div class="row">
-{% for row in content["#view"].result %}
-    {{ dump(row._entity) }}
-    {{ row._entity}}
-    
-{% endfor %}
 
     {% for row in content["#view"].result %}
         <details>
             {#row.title{{row.title}}#}
             <summary>
-                {{row._entity.title}}
+                {{dump(row._entity)}}
             </summary>
         </details>
     {% endfor %}
