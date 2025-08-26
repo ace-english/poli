@@ -34,6 +34,9 @@
     {{ dump(row._entity.title.value) }}
     {{ dump(row._entity.getFields()|keys) }}
     {{ drupal_entity('node', row._entity.nid.value) }}
+    {{ dump(row._entity.title.["#values"]) }}
+    {{dump(row._entity.values)}}
+    {{ dump(row._entity|keys) }}
 
 good
     {{dump(content["#view"])}}
@@ -51,11 +54,12 @@ good
         <details>
             {#row.title{{row.title}}#}
             <summary>
-                 {{ dump(row._entity.title.["#values"]) }}
+                 {{ dump(row._entity._entityStorages.field_title) }}
             </summary>
-            {{dump(row._entity.values)}}
+            
             {{ dump(row._entity.getFields()) }}
-            {{ dump(row._entity|keys) }}
+            {{ dump(row._entity._entityStorages) }}
+            
         </details>
     {% endfor %}
     
