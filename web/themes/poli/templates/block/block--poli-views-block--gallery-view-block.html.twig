@@ -22,6 +22,32 @@
  * - title_suffix: Additional output populated by modules, intended to be
  *   displayed after the main title tag that appears in the template.
  
+ City of Eureka
+getFields
+
+row._entity.getFields()|keys
+0 array:17 [▼
+  0 => "id"
+  1 => "uuid"
+  2 => "revision_id"
+  3 => "langcode"
+  4 => "type"
+  5 => "revision_created"
+  6 => "revision_user"
+  7 => "revision_log"
+  8 => "status"
+  9 => "info"
+  10 => "changed"
+  11 => "reusable"
+  12 => "default_langcode"
+  13 => "revision_default"
+  14 => "revision_translation_affected"
+  15 => "field_images"
+  16 => "field_title"
+]
+
+
+
  */
  
  bad
@@ -46,14 +72,12 @@
     
 
 good
-    {{dump(content["#view"])}}
+    {{ dump(content["#view"])}}
     {{ dump(content["#view"].result) }}
     {{ dump(row._entity) }}
     {{ dump(attribute(row._entity, 'field_images')) }}
     {{ dump(row._entity.get('field_title')) }}
     {{ dump(row._entity.get('field_images')) }}
-
-    good to know what the handles are
     {{ dump(row._entity.getFields()|keys) }}
 
     ding ding ding!!!
@@ -61,6 +85,7 @@ good
         
     
 unknown
+            {{ dump(row._entity.get('field_images')|render) }}
             
             
 
@@ -77,7 +102,6 @@ unknown
             getFields
             
             {{ dump(row._entity.get('field_images')) }}
-            {{ dump(row._entity.get('field_images')|render) }}
             {{ dump(row._entity.field_images)}} 
             {{ dump(row.field_images) }}
             {{ dump(row._entity.get('field_images').getValue()) }}
