@@ -40,6 +40,7 @@
     {{ dump(row._entity._entityStorages) }}
     {{row._entity.field_images}} 
     {{ dump(row._entity.field_title.value) }}
+    
 
 good
     {{dump(content["#view"])}}
@@ -66,11 +67,11 @@ unknown
     {% for row in content["#view"].result %}
         <details>
             <summary>
-            {{ dump(row._entity.field_title.value) }}
+            {{ dump(row._entity.get('field_title')) }}
+            
             </summary>
-            Title?
             getFields
-            {{ dump(row._entity.getFields()) }}
+            {{ dump(row._entity.getFields()|keys) }}
             field_images
             {{ dump(attribute(row._entity, 'field_images')) }}
             
