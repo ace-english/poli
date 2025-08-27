@@ -40,6 +40,7 @@
     {{ dump(row._entity._entityStorages) }}
     {{row._entity.field_images}} 
     {{ dump(row._entity.field_title.value) }}
+            {{ attribute(row._entity, 'field_images') }}
     
 
 good
@@ -72,7 +73,6 @@ unknown
             getFields
             {{ dump(row._entity.getFields()|keys) }}
             field_images
-            {{ attribute(row._entity, 'field_images') }}
             
         </details>
     {% endfor %}
