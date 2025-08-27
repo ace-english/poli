@@ -53,6 +53,8 @@ unknown
             {{ dump(row._entity.get('field_images').getValue()) }}
             {{ dump(row._entity.get('field_images')) }}
             {{ attribute(row._entity, 'field_images').value }}
+            {{ attribute(row._entity, 'field_images') }}
+            {{ attribute(row._entity, 'field_title') }}
             
             
 
@@ -64,14 +66,14 @@ unknown
     {% for row in content["#view"].result %}
         <details>
             <summary>
-            {{ attribute(row._entity, 'field_title') }}
+            {{ dump(row._entity.field_title.value) }}
             </summary>
             Title?
             getFields
             {{ dump(row._entity.getFields()) }}
             field_images
             {{ dump(attribute(row._entity, 'field_images')) }}
-            {{ attribute(row._entity, 'field_images') }}
+            
         </details>
     {% endfor %}
     
