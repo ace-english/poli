@@ -87,6 +87,7 @@ good
     {{ dump(row._entity.get('field_images')) }}
     {{ dump(row._entity.field_images)}} 
     {{ dump(row._entity.get('field_images').getValue()) }}
+    {{ dump(row._entity.get('field_images')) }}
 
 
     ding ding ding!!!
@@ -109,26 +110,31 @@ unknown
             <summary>
             <h2>{{row._entity.get('field_title').value}}</h2>
             </summary>
-            {{ dump(row._entity.get('field_images')) }}
             {{ dump(row._entity.field_images)}} 
+            
+            {% for item in row._entity.field_images %}
+                {{dump(item)}}
 
-            {% set media_entity = row._entity.field_images.field_gallery_item_content['#items'].0.entity %}
-            {% set file_entity = media_entity.field_media_video_file.entity %}
-            {% set file_url = file_url(file_entity.uri.value) %}
+                {% set media_entity = row._entity.field_images.field_gallery_item_content['#items'].0.entity %}
+                {% set file_entity = media_entity.field_media_video_file.entity %}
+                {% set file_url = file_url(file_entity.uri.value) %}
 
-            <div{{ attributes.addClass('block poli-gallery-item') }}>
-                <div class="row">
-                    <video controls>
-                        <source src="{{ file_url }}" type="video/mov">
-                        <source src="{{ file_url }}" type="video/ogg">
-                        <source src="{{ file_url }}" type="video/mp4">
-                        <source src="{{ file_url }}" type="video/webm">
-                        <source src="{{ file_url }}" type="video/x-matroska">
-                        Your browser does not support the video tag. Contact for examples of work
-                    </video> 
-                    {{row._entity.field_images.field_description}}
+
+                <div{{ attributes.addClass('block poli-gallery-item') }}>
+                    <h2>{{item.field_title}}</h2>
+                    <div class="row">
+                        <video controls>
+                            <source src="{{ file_url }}" type="video/mov">
+                            <source src="{{ file_url }}" type="video/ogg">
+                            <source src="{{ file_url }}" type="video/mp4">
+                            <source src="{{ file_url }}" type="video/webm">
+                            <source src="{{ file_url }}" type="video/x-matroska">
+                            Your browser does not support the video tag. Contact for examples of work
+                        </video> 
+                        {{item.field_description}}
+                    </div>
                 </div>
-            </div>
+        {% endfor %}
             
         </details>
     {% endfor %}
