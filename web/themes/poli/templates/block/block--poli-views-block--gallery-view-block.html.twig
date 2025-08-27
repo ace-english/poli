@@ -52,28 +52,36 @@ good
     {{ dump(attribute(row._entity, 'field_images')) }}
     {{ dump(row._entity.get('field_title')) }}
     {{ dump(row._entity.get('field_images')) }}
+
+    good to know what the handles are
+    {{ dump(row._entity.getFields()|keys) }}
+
+    ding ding ding!!!
+    {{row._entity.get('field_title').value}}
         
     
 unknown
-    {{ dump(row._entity.field_title.value) }}
-    {{ drupal_field('field_images', row._entity) }}
-    {{ dump(row._entity.get('field_images').getValue()) }}
-    {{ attribute(row._entity, 'field_images').value }}
             
             
 
 #}
 {{ dump(content["#view"].result) }}
 
-<div class="row">
+<div class="row gallery-list">
 
     {% for row in content["#view"].result %}
-        <details>
+        <details class="gallery-dropdown">
             <summary>
-            {{row._entity.get('field_title').value}}
+            <h3>{{row._entity.get('field_title').value}}</h3>
             </summary>
             getFields
-            {{ dump(row._entity.getFields()|keys) }}
+            
+            {{ dump(row._entity.get('field_images')) }}
+            {{ dump(row._entity.get('field_images')|render) }}
+            {{ dump(row._entity.field_images)}} 
+            {{ dump(row.field_images) }}
+            {{ dump(row._entity.get('field_images').getValue()) }}
+            {{ attribute(row._entity, 'field_images').value }}
             
         </details>
     {% endfor %}
