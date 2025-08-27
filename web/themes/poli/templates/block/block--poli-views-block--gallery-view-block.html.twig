@@ -41,6 +41,7 @@
     {{row._entity.field_images}} 
     {{ dump(row._entity.field_title.value) }}
     {{ row._entity.get('field_title') }}
+    {{ drupal_field('field_images', row._entity) }}
             
     
 
@@ -69,12 +70,11 @@ unknown
     {% for row in content["#view"].result %}
         <details>
             <summary>
-            
+            {{row._entity.get('field_title').value}}
             </summary>
             getFields
             {{ dump(row._entity.getFields()|keys) }}
-            drupal_field
-            {{ drupal_field('field_images', row._entity) }}
+            
         </details>
     {% endfor %}
     
