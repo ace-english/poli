@@ -73,7 +73,7 @@ row._entity.getFields()|keys
     {{ dump(attribute(row._entity, 'field_images').value) }}
     {{ dump(row.field_images) }}
     {{row._entity.get('field_images')|render}}
-            
+    {{dump(item._entity)}}
     
 
 good
@@ -90,7 +90,8 @@ good
     {{ dump(row._entity.get('field_images')) }}
     {% for item in row._entity.field_images %}
     {{dump(item)}}
-
+    {{dump(item.entity)}}
+    {{ dump(row._entity.field_images)}} 
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -117,15 +118,14 @@ unknown
         <details class="gallery-dropdown">
             <summary>
             <h2>{{row._entity.get('field_title').value}}</h2>
-            </summary>
-            dump field_images
-            {{ dump(row._entity.field_images)}} 
+            </summary>       
             
             {% for item in row._entity.field_images %}
                 dump item
-                {{dump(item)}}
                 {{dump(item.entity)}}
-                {{dump(item._entity)}}
+                {{item}}
+                {{item.entity}}
+                
 
 {#}
                 {% set media_entity = row._entity.field_images.field_gallery_item_content['#items'].0.entity %}
