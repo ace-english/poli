@@ -97,6 +97,12 @@ good
     
 unknown
     {{ drupal_entity(row._entity.getEntityTypeId(), row._entity.id(), 'teaser') }}
+
+    
+                dump item keys
+                {{dump(item|keys)}}
+                item
+                {{item}}
             
             
             
@@ -111,16 +117,12 @@ unknown
             <summary>
             <h2>{{row._entity.get('field_title').value}}</h2>
             </summary>
-            dump(row._entity.field_images
+            dump field_images
             {{ dump(row._entity.field_images)}} 
             
             {% for item in row._entity.field_images %}
                 dump item
                 {{dump(item)}}
-                dump item keys
-                {{dump(item|keys)}}
-                item
-                {{item}}
 
 {#}
                 {% set media_entity = row._entity.field_images.field_gallery_item_content['#items'].0.entity %}
