@@ -47,15 +47,14 @@ good
     {{ dump(content["#view"].result) }}
     {{ dump(row._entity) }}
     {{ dump(attribute(row._entity, 'field_images')) }}
+    {{ dump(row._entity.get('field_title')) }}
+    {{ dump(row._entity.get('field_images')) }}
     
 unknown
             {{ dump(row._entity.field_title.value) }}
             {{ drupal_field('field_images', row._entity) }}
             {{ dump(row._entity.get('field_images').getValue()) }}
-            {{ dump(row._entity.get('field_images')) }}
             {{ attribute(row._entity, 'field_images').value }}
-            {{ attribute(row._entity, 'field_images') }}
-            {{ attribute(row._entity, 'field_title') }}
             
             
 
@@ -67,13 +66,13 @@ unknown
     {% for row in content["#view"].result %}
         <details>
             <summary>
-            {{ dump(row._entity.get('field_title')) }}
+            {{ row._entity.get('field_title') }}
             
             </summary>
             getFields
             {{ dump(row._entity.getFields()|keys) }}
             field_images
-            {{ dump(attribute(row._entity, 'field_images')) }}
+            {{ attribute(row._entity, 'field_images') }}
             
         </details>
     {% endfor %}
