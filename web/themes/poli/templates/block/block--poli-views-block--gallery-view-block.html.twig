@@ -72,6 +72,7 @@ row._entity.getFields()|keys
     {{ attribute(row._entity, 'field_images').value }}
     {{ dump(attribute(row._entity, 'field_images').value) }}
     {{ dump(row.field_images) }}
+    {{row._entity.get('field_images')|render}}
             
     
 
@@ -106,11 +107,28 @@ unknown
     {% for row in content["#view"].result %}
         <details class="gallery-dropdown">
             <summary>
-            <h3>{{row._entity.get('field_title').value}}</h3>
+            <h2>{{row._entity.get('field_title').value}}</h2>
             </summary>
             {{ dump(row._entity.get('field_images')) }}
             {{ dump(row._entity.field_images)}} 
-            {{row._entity.get('field_images')|render}}
+
+            {% set media_entity = row._entity.field_images.field_gallery_item_content['#items'].0.entity %}
+            {% set file_entity = media_entity.field_media_video_file.entity %}
+            {% set file_url = file_url(file_entity.uri.value) %}
+
+            <div{{ attributes.addClass('block poli-gallery-item') }}>
+                <div class="row">
+                    <video controls>
+                        <source src="{{ file_url }}" type="video/mov">
+                        <source src="{{ file_url }}" type="video/ogg">
+                        <source src="{{ file_url }}" type="video/mp4">
+                        <source src="{{ file_url }}" type="video/webm">
+                        <source src="{{ file_url }}" type="video/x-matroska">
+                        Your browser does not support the video tag. Contact for examples of work
+                    </video> 
+                    {{row._entity.field_images.field_description}}
+                </div>
+            </div>
             
         </details>
     {% endfor %}
