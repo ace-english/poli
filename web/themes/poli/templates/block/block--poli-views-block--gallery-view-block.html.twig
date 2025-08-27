@@ -39,11 +39,13 @@
     {{ dump(row._entity|keys) }}
     {{ dump(row._entity._entityStorages) }}
     {{row._entity.field_images}} 
+    {{ dump(row._entity.field_title.value) }}
 
 good
     {{dump(content["#view"])}}
     {{ dump(content["#view"].result) }}
     {{ dump(row._entity) }}
+    {{ dump(attribute(row._entity, 'field_images')) }}
     
 unknown
             {{ dump(row._entity.field_title.value) }}
@@ -52,7 +54,7 @@ unknown
             {{ dump(row._entity.get('field_images')) }}
             {{ attribute(row._entity, 'field_images').value }}
             
-            {{ dump(row._entity.field_title.value) }}
+            
 
 #}
 {{ dump(content["#view"].result) }}
@@ -61,13 +63,15 @@ unknown
 
     {% for row in content["#view"].result %}
         <details>
-            Title?
             <summary>
+            {{ attribute(row._entity, 'field_title') }}
             </summary>
+            Title?
             getFields
             {{ dump(row._entity.getFields()) }}
             field_images
             {{ dump(attribute(row._entity, 'field_images')) }}
+            {{ attribute(row._entity, 'field_images') }}
         </details>
     {% endfor %}
     
