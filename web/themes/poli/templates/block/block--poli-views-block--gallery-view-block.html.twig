@@ -89,6 +89,7 @@ good
     {{ dump(row._entity.get('field_images').getValue()) }}
     {{ dump(row._entity.get('field_images')) }}
     {% for item in row._entity.field_images %}
+    {{dump(item)}}
 
 
     ding ding ding!!!
@@ -123,6 +124,8 @@ unknown
             {% for item in row._entity.field_images %}
                 dump item
                 {{dump(item)}}
+                {{dump(item.entity)}}
+                {{dump(item._entity)}}
 
 {#}
                 {% set media_entity = row._entity.field_images.field_gallery_item_content['#items'].0.entity %}
