@@ -64,11 +64,14 @@ row._entity.getFields()|keys
     {{dump(row._entity.values)}}
     {{ dump(row._entity|keys) }}
     {{ dump(row._entity._entityStorages) }}
-    {{row._entity.field_images}} 
+    {{ row._entity.field_images}} 
     {{ dump(row._entity.field_title.value) }}
     {{ row._entity.get('field_title') }}
     {{ drupal_field('field_images', row._entity) }}
     {{ dump(row._entity.get('field_images')|render) }}
+    {{ attribute(row._entity, 'field_images').value }}
+    {{ dump(attribute(row._entity, 'field_images').value) }}
+    {{ dump(row.field_images) }}
             
     
 
@@ -80,14 +83,17 @@ good
     {{ dump(row._entity.get('field_title')) }}
     {{ dump(row._entity.get('field_images')) }}
     {{ dump(row._entity.getFields()|keys) }}
+    {{ dump(row._entity.get('field_images')) }}
+    {{ dump(row._entity.field_images)}} 
+    {{ dump(row._entity.get('field_images').getValue()) }}
+
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
         
     
 unknown
-            {{ attribute(row._entity, 'field_images').value }}
-            {{ dump(attribute(row._entity, 'field_images').value) }}
+    {{ drupal_entity(row._entity.getEntityTypeId(), row._entity.id(), 'teaser') }}
             
             
             
@@ -102,12 +108,9 @@ unknown
             <summary>
             <h3>{{row._entity.get('field_title').value}}</h3>
             </summary>
-            getFields
-            
             {{ dump(row._entity.get('field_images')) }}
             {{ dump(row._entity.field_images)}} 
-            {{ dump(row.field_images) }}
-            {{ dump(row._entity.get('field_images').getValue()) }}
+            {{row._entity.get('field_images')|render}}
             
         </details>
     {% endfor %}
