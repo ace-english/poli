@@ -91,6 +91,10 @@ row._entity.getFields()|keys
     {{ dump(row.field_images) }}
     {{row._entity.get('field_images')|render}}
     {{dump(item._entity)}}
+    {{ dump(item.entity.field_title|keys) }}
+    {{ dump(item.entity.field_title.getFields()) }}
+    {{ dump(item.entity.field_gallery_item_content|keys) }}
+    {{ dump(item.entity.field_gallery_item_content.getFields()) }}
     
 
 good
@@ -146,10 +150,8 @@ unknown
             {% for item in row._entity.field_images %}
                 dumps
                 {{ dump(item.entity.getFields()) }}
-                field_title: {{ dump(item.entity.field_title|keys) }}
-                field_title: {{ dump(item.entity.field_title.getFields()) }}
-                field_gallery_item_content: {{ dump(item.entity.field_gallery_item_content|keys) }}
-                field_gallery_item_content: {{ dump(item.entity.field_gallery_item_content.getFields()) }}
+                {{ item.entity.field_title }}
+                {{ item.entity.field_gallery_item_content }}
                 {#
 
                 {% set media_entity = item.entity.field_gallery_item_content['#items'].0.entity %}
