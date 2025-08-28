@@ -130,10 +130,7 @@ good
     {{ dump(item.entity.field_gallery_item_content.getValue) }}
     {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
     
-unknown
-    {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
-    {{ dump(item.entity.field_gallery_item_content.getValue()) }}
-            
+unknown            
             
 
 #}
@@ -153,8 +150,8 @@ unknown
                 field_gallery_item_content
                 {{ dump(item.entity.field_gallery_item_content) }}
                 value
-                {{ item.entity.field_gallery_item_content.getValue }}
-                {{ dump(item.entity.field_gallery_item_content.getValue.getFields()) }}
+                {{ item.entity.field_gallery_item_content.getValue() }}
+                {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}
 
                 
                 {#
