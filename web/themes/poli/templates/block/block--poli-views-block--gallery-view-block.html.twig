@@ -67,42 +67,44 @@ row._entity.getFields()|keys
   16 => "field_title"
  */
  
- bad
-    row in content["#view"].rows
-    {{ dump(content["#view"].getRows()) }}
-    {{ dump(content["#view"].data) }}
-    {{ dump(content["#view"].items) }}
-    {{ dump(row.entity) }}
-    {{ dump(row.nid) }}
-    {{ dump(row._entity.title.value) }}
-    {{ dump(row._entity.getFields()|keys) }}
-    {{ drupal_entity('node', row._entity.nid.value) }}
-    {{ dump(row._entity.title.["#values"]) }}
-    {{dump(row._entity.values)}}
-    {{ dump(row._entity|keys) }}
-    {{ dump(row._entity._entityStorages) }}
-    {{ row._entity.field_images}} 
-    {{ dump(row._entity.field_title.value) }}
-    {{ row._entity.get('field_title') }}
-    {{ drupal_field('field_images', row._entity) }}
-    {{ dump(row._entity.get('field_images')|render) }}
-    {{ attribute(row._entity, 'field_images').value }}
-    {{ dump(attribute(row._entity, 'field_images').value) }}
-    {{ dump(row.field_images) }}
-    {{row._entity.get('field_images')|render}}
-    {{dump(item._entity)}}
-    {{ dump(item.entity.field_title|keys) }}
-    {{ dump(item.entity.field_title.getFields()) }}
-    {{ dump(item.entity.field_gallery_item_content|keys) }}
-    {{ dump(item.entity.field_gallery_item_content.getFields()) }}
-    {{ dump(item.entity.field_gallery_item_content.list) }}
-    {{ dump(item.entity.field_gallery_item_content.list.0) }}
-    {{ dump(item.entity.field_gallery_item_content.list[0]) }}
-    {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}   
-    {{ dump(item.entity.field_gallery_item_content|keys) }}
-    {{ dump(item.entity['field_gallery_item_content']) }}
-    {{ dump(item.entity.field_gallery_item_content.value) }}
-    {{ dump(item.entity.field_gallery_item_content.target_id) }}
+    bad
+                row in content["#view"].rows
+                {{ dump(content["#view"].getRows()) }}
+                {{ dump(content["#view"].data) }}
+                {{ dump(content["#view"].items) }}
+                {{ dump(row.entity) }}
+                {{ dump(row.nid) }}
+                {{ dump(row._entity.title.value) }}
+                {{ dump(row._entity.getFields()|keys) }}
+                {{ drupal_entity('node', row._entity.nid.value) }}
+                {{ dump(row._entity.title.["#values"]) }}
+                {{dump(row._entity.values)}}
+                {{ dump(row._entity|keys) }}
+                {{ dump(row._entity._entityStorages) }}
+                {{ row._entity.field_images}} 
+                {{ dump(row._entity.field_title.value) }}
+                {{ row._entity.get('field_title') }}
+                {{ drupal_field('field_images', row._entity) }}
+                {{ dump(row._entity.get('field_images')|render) }}
+                {{ attribute(row._entity, 'field_images').value }}
+                {{ dump(attribute(row._entity, 'field_images').value) }}
+                {{ dump(row.field_images) }}
+                {{row._entity.get('field_images')|render}}
+                {{dump(item._entity)}}
+                {{ dump(item.entity.field_title|keys) }}
+                {{ dump(item.entity.field_title.getFields()) }}
+                {{ dump(item.entity.field_gallery_item_content|keys) }}
+                {{ dump(item.entity.field_gallery_item_content.getFields()) }}
+                {{ dump(item.entity.field_gallery_item_content.list) }}
+                {{ dump(item.entity.field_gallery_item_content.list.0) }}
+                {{ dump(item.entity.field_gallery_item_content.list[0]) }}
+                {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}   
+                {{ dump(item.entity.field_gallery_item_content|keys) }}
+                {{ dump(item.entity['field_gallery_item_content']) }}
+                {{ dump(item.entity.field_gallery_item_content.value) }}
+                {{ dump(item.entity.field_gallery_item_content.target_id) }}
+                {{ dump(item.entity.field_gallery_item_content.entitygetFields()) }}
+                {{ dump(item.entity.field_gallery_item_content.values) }}
     
 
 good
@@ -162,8 +164,7 @@ unknown
                 entity?
                 {{ dump(item.entity.field_gallery_item_content.entity) }}
                 getFields()
-                {{ dump(item.entity.field_gallery_item_content.entitygetFields()) }}
-                {{ dump(item.entity.field_gallery_item_content.values) }}
+                {{ dump(item.entity.field_gallery_item_content.entity.getFields()) }}
 
                 
                 {#
