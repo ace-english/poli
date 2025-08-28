@@ -98,6 +98,7 @@ row._entity.getFields()|keys
     {{ dump(item.entity.field_gallery_item_content.list) }}
     {{ dump(item.entity.field_gallery_item_content.list.0) }}
     {{ dump(item.entity.field_gallery_item_content.list[0]) }}
+    {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}   
     
 
 good
@@ -131,8 +132,6 @@ good
     {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
     
 unknown     
-                {{ item.entity.field_gallery_item_content.getValue() }}
-                {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}       
             
 
 #}
@@ -147,12 +146,23 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                dumps
-                {{ dump(item.entity.getFields()) }}
                 field_gallery_item_content
                 {{ dump(item.entity.field_gallery_item_content) }}
+                entity?
+                {{ dump(item.entity.field_gallery_item_content.entity) }}
+                {{ dump(item.entity.field_gallery_item_content.target_id) }}
+                keys
+                {{ dump(item.entity.field_gallery_item_content|keys) }}
+                array
+                {{ dump(item.entity['field_gallery_item_content']) }}
                 value
-                {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}
+                {{ dump(item.entity.field_gallery_item_content.value) }}
+                0
+                {{ dump(item.entity.field_gallery_item_content.0) }}
+                for loop
+                {% for gallery_item in item.entity.field_gallery_item_content %}
+                    {{ dump(gallery_item) }}
+                {% endfor %}
 
                 
                 {#
