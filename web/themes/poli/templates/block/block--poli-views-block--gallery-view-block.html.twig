@@ -112,6 +112,8 @@ good
     {{ dump(item.entity.getFields()|keys) }}
     {{ dump(item|keys) }}
     {{ dump(item.entity.getFields()) }}
+    {{ dump(item.entity.field_title) }}
+    {{ dump(item.entity.field_gallery_item_content) }}
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -144,8 +146,10 @@ unknown
             {% for item in row._entity.field_images %}
                 dumps
                 {{ dump(item.entity.getFields()) }}
-                field_title: {{ dump(item.entity.field_title) }}
-                field_gallery_item_content: {{ dump(item.entity.field_gallery_item_content) }}
+                field_title: {{ dump(item.entity.field_title|keys) }}
+                field_title: {{ dump(item.entity.field_title.getFields()) }}
+                field_gallery_item_content: {{ dump(item.entity.field_gallery_item_content|keys) }}
+                field_gallery_item_content: {{ dump(item.entity.field_gallery_item_content.getFields()) }}
                 {#
 
                 {% set media_entity = item.entity.field_gallery_item_content['#items'].0.entity %}
