@@ -109,6 +109,8 @@ good
     {{dump(item)}}
     {{dump(item.entity)}}
     {{ dump(row._entity.field_images)}} 
+    {{ dump(item.entity.getFields()|keys) }}
+    {{ dump(item|keys) }}
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -122,6 +124,7 @@ unknown
                 {{dump(item|keys)}}
                 item
                 {{item}}
+                {{ dump(item.entity.getFields()|keys) }}
             
             
             
@@ -138,8 +141,10 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                getFields
+                dumps
+                {{ dump(item.entity.getFields()) }}
                 {{ dump(item.entity.getFields()|keys) }}
+                {#}
 
                 {% set media_entity = item.entity.field_gallery_item_content['#items'].0.entity %}
                 {% set file_entity = media_entity.field_media_video_file.entity %}
@@ -161,6 +166,7 @@ unknown
                         {{item.entity.field_description}}
                     </div>
                 </div>
+                #}
         
         {% endfor %}
             
