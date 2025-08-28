@@ -46,8 +46,25 @@ row._entity.getFields()|keys
   16 => "field_title"
 ]
 
-
-
+{{ dump(item.entity.getFields()|keys) }}
+0 array:17 [▼
+  0 => "id"
+  1 => "uuid"
+  2 => "revision_id"
+  3 => "langcode"
+  4 => "type"
+  5 => "status"
+  6 => "created"
+  7 => "parent_id"
+  8 => "parent_type"
+  9 => "parent_field_name"
+  10 => "behavior_settings"
+  11 => "default_langcode"
+  12 => "revision_default"
+  13 => "revision_translation_affected"
+  14 => "field_description"
+  15 => "field_gallery_item_content"
+  16 => "field_title"
  */
  
  bad
@@ -121,21 +138,17 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                dump item
-                {{dump(item.entity)}}
                 getFields
                 {{ dump(item.entity.getFields()|keys) }}
-                keys
-                {{ dump(item|keys) }}
 
-{#
-                {% set media_entity = item.field_gallery_item_content['#items'].0.entity %}
+                {% set media_entity = item.entity.field_gallery_item_content['#items'].0.entity %}
                 {% set file_entity = media_entity.field_media_video_file.entity %}
                 {% set file_url = file_url(file_entity.uri.value) %}
 
 
                 <div{{ attributes.addClass('block poli-gallery-item') }}>
-                    <h2>{{item.field_title}}</h2>
+                    <h2>{{item.entity.field_title}}</h2>
+                    <h2>{{item.entity.get('field_title')}}</h2>
                     <div class="row">
                         <video controls>
                             <source src="{{ file_url }}" type="video/mov">
@@ -145,10 +158,10 @@ unknown
                             <source src="{{ file_url }}" type="video/x-matroska">
                             Your browser does not support the video tag. Contact for examples of work
                         </video> 
-                        {{item.field_description}}
+                        {{item.entity.field_description}}
                     </div>
                 </div>
-        #}
+        
         {% endfor %}
             
         </details>
