@@ -95,6 +95,9 @@ row._entity.getFields()|keys
     {{ dump(item.entity.field_title.getFields()) }}
     {{ dump(item.entity.field_gallery_item_content|keys) }}
     {{ dump(item.entity.field_gallery_item_content.getFields()) }}
+    {{ dump(item.entity.field_gallery_item_content.list) }}
+    {{ dump(item.entity.field_gallery_item_content.list.0) }}
+    {{ dump(item.entity.field_gallery_item_content.list[0]) }}
     
 
 good
@@ -124,6 +127,8 @@ good
     {{row._entity.get('field_title').value}}
     {{item.entity.field_description.value}}
     {{item.entity.field_title.value}}
+    {{ dump(item.entity.field_gallery_item_content.getValue) }}
+    {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
     
 unknown
     {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
@@ -147,13 +152,9 @@ unknown
                 {{ dump(item.entity.getFields()) }}
                 field_gallery_item_content
                 {{ dump(item.entity.field_gallery_item_content) }}
-                list
-                {{ dump(item.entity.field_gallery_item_content.list) }}
-                {{ dump(item.entity.field_gallery_item_content.list.0) }}
-                {{ dump(item.entity.field_gallery_item_content.list[0]) }}
                 value
-                {{ dump(item.entity.field_gallery_item_content.getValue) }}
-                {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
+                {{ item.entity.field_gallery_item_content.getValue }}
+                {{ dump(item.entity.field_gallery_item_content.getValue.getFields()) }}
 
                 
                 {#
