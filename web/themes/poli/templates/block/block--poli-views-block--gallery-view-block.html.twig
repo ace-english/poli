@@ -99,6 +99,10 @@ row._entity.getFields()|keys
     {{ dump(item.entity.field_gallery_item_content.list.0) }}
     {{ dump(item.entity.field_gallery_item_content.list[0]) }}
     {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}   
+    {{ dump(item.entity.field_gallery_item_content|keys) }}
+    {{ dump(item.entity['field_gallery_item_content']) }}
+    {{ dump(item.entity.field_gallery_item_content.value) }}
+    {{ dump(item.entity.field_gallery_item_content.target_id) }}
     
 
 good
@@ -114,6 +118,12 @@ good
     {{ dump(row._entity.get('field_images').getValue()) }}
     {{ dump(row._entity.get('field_images')) }}
     {{ dump(row._entity.field_images)}} 
+    0
+    {{ dump(item.entity.field_gallery_item_content.0) }}
+    for loop
+    {% for gallery_item in item.entity.field_gallery_item_content %}
+        {{ dump(gallery_item) }}
+    {% endfor %}
 
     {% for item in row._entity.field_images %}
     {{dump(item)}}
@@ -123,6 +133,7 @@ good
     {{ dump(item.entity.getFields()) }}
     {{ dump(item.entity.field_title) }}
     {{ dump(item.entity.field_gallery_item_content) }}
+                {{ dump(item.entity.field_gallery_item_content.entity) }}
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -150,19 +161,9 @@ unknown
                 {{ dump(item.entity.field_gallery_item_content) }}
                 entity?
                 {{ dump(item.entity.field_gallery_item_content.entity) }}
-                {{ dump(item.entity.field_gallery_item_content.target_id) }}
-                keys
-                {{ dump(item.entity.field_gallery_item_content|keys) }}
-                array
-                {{ dump(item.entity['field_gallery_item_content']) }}
-                value
-                {{ dump(item.entity.field_gallery_item_content.value) }}
-                0
-                {{ dump(item.entity.field_gallery_item_content.0) }}
-                for loop
-                {% for gallery_item in item.entity.field_gallery_item_content %}
-                    {{ dump(gallery_item) }}
-                {% endfor %}
+                getFields()
+                {{ dump(item.entity.field_gallery_item_content.entitygetFields()) }}
+                {{ dump(item.entity.field_gallery_item_content.values) }}
 
                 
                 {#
