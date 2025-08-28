@@ -122,18 +122,12 @@ good
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
-        
+    {{item.entity.field_description.value}}
+    {{item.entity.field_title.value}}
     
 unknown
-    {{ drupal_entity(row._entity.getEntityTypeId(), row._entity.id(), 'teaser') }}
-
-    
-                dump item keys
-                {{dump(item|keys)}}
-                item
-                {{item}}
-                {{ dump(item.entity.getFields()|keys) }}
-            
+    {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
+    {{ dump(item.entity.field_gallery_item_content.getValue()) }}
             
             
 
@@ -152,7 +146,15 @@ unknown
                 dumps
                 {{ dump(item.entity.getFields()) }}
                 field_gallery_item_content
-                {{ dump(item.entity.field_gallery_item_content) }}                
+                {{ dump(item.entity.field_gallery_item_content) }}
+                list
+                {{ dump(item.entity.field_gallery_item_content.list) }}
+                {{ dump(item.entity.field_gallery_item_content.list.0) }}
+                {{ dump(item.entity.field_gallery_item_content.list[0]) }}
+                value
+                {{ dump(item.entity.field_gallery_item_content.getValue) }}
+                {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
+
                 
                 {#
 
@@ -163,7 +165,6 @@ unknown
 
                 <div{{ attributes.addClass('block poli-gallery-item') }}>
                     <h2>{{item.entity.field_title.value}}</h2>
-                    <h2>{{item.entity.get('field_title')}}</h2>
                     <div class="row">
                         <video controls>
                             <source src="{{ file_url }}" type="video/mov">
