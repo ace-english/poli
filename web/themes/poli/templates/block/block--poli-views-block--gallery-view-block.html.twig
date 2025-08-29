@@ -140,12 +140,22 @@ good
     {{ dump(item.entity.getFields()) }}
     {{ dump(item.entity.field_title) }}
     {{ dump(item.entity.field_gallery_item_content) }}
-                {{ dump(item.entity.field_gallery_item_content.entity) }}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{ dump(item.entity.field_gallery_item_content.entity) }}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -171,42 +181,26 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                list
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
-                entity
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
-                filename
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
-                filename[0]
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}
                 uri
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}                
+                filemime
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}
-                filename[0].entity
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
 
-                
-                {#
-
-                {% set media_entity = item.entity.field_gallery_item_content['#items'].0.entity %}
-                {% set file_entity = media_entity.field_media_video_file.entity %}
-                {% set file_url = file_url(file_entity.uri.value) %}
+                {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
+                {% set file_url = file_entity.uri[0].value %}
+                {% set file_type = file_entity.filemime[0].value %}
 
 
                 <div{{ attributes.addClass('block poli-gallery-item') }}>
                     <h2>{{item.entity.field_title.value}}</h2>
                     <div class="row">
                         <video controls>
-                            <source src="{{ file_url }}" type="video/mov">
-                            <source src="{{ file_url }}" type="video/ogg">
-                            <source src="{{ file_url }}" type="video/mp4">
-                            <source src="{{ file_url }}" type="video/webm">
-                            <source src="{{ file_url }}" type="video/x-matroska">
+                            <source src="{{ file_url }}" type="{{file_type}}">
                             Your browser does not support the video tag. Contact for examples of work
                         </video> 
                         {{item.entity.field_description.value}}
                     </div>
                 </div>
-                #}
         
         {% endfor %}
             
