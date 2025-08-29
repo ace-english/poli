@@ -108,6 +108,8 @@ row._entity.getFields()|keys
                 {{ dump(item.entity.field_gallery_item_content.entity.field_media_video_file.getFields()) }}
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.values )}}
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity["#values"] )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename.list )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename["#list"] )}}
     
 
 good
@@ -152,6 +154,7 @@ good
     {{ dump(item.entity.field_gallery_item_content.getValue) }}
     {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
     {{ dump(item.entity.field_gallery_item_content.entity.field_media_video_file) }}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].value )}}
     
 unknown     
             
@@ -176,12 +179,8 @@ unknown
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
                 filename[0]
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}
-                filename.list
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename.list )}}
-                filename["#list"]
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename["#list"] )}}
-                filename[0].value
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].value )}}
+                uri
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}
                 filename[0].entity
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
 
