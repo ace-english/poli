@@ -170,10 +170,7 @@ unknown
             
 
 #}
-{{ dump(content["#view"].result) }}
-
 <div class="row gallery-list">
-
     {% for row in content["#view"].result %}
         <details class="gallery-dropdown">
             <summary>
@@ -184,7 +181,7 @@ unknown
                 uri
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}                
                 filemime
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filemime[0].value )}}
 
                 {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
                 {% set file_url = file_entity.uri[0].value %}
