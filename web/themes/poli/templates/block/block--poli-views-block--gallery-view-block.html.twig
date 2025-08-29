@@ -106,6 +106,8 @@ row._entity.getFields()|keys
                 {{ dump(item.entity.field_gallery_item_content.entitygetFields()) }}
                 {{ dump(item.entity.field_gallery_item_content.values) }}
                 {{ dump(item.entity.field_gallery_item_content.entity.field_media_video_file.getFields()) }}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.values )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity["#values"] )}}
     
 
 good
@@ -137,8 +139,11 @@ good
     {{ dump(item.entity.field_title) }}
     {{ dump(item.entity.field_gallery_item_content) }}
                 {{ dump(item.entity.field_gallery_item_content.entity) }}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -163,14 +168,22 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
                 list
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
                 entity
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.values )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity["#values"] )}}
+                filename
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+                filename[0]
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}
+                filename.list
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename.list )}}
+                filename["#list"]
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename["#list"] )}}
+                filename[0].value
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].value )}}
+                filename[0].entity
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
 
                 
                 {#
