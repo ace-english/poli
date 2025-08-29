@@ -137,6 +137,8 @@ good
     {{ dump(item.entity.field_title) }}
     {{ dump(item.entity.field_gallery_item_content) }}
                 {{ dump(item.entity.field_gallery_item_content.entity) }}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
 
     ding ding ding!!!
     {{row._entity.get('field_title').value}}
@@ -163,11 +165,12 @@ unknown
             {% for item in row._entity.field_images %}
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
                 list
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file["#list"] )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.list )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity )}}
                 entity
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.values )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity["#values"] )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
 
                 
                 {#
