@@ -29,6 +29,7 @@
 .gallery-list{
     align-items: stretch;
     flex-wrap: wrap;
+    justify-content: space-between;
 }
 
 .gallery-dropdown summary{
@@ -46,6 +47,10 @@ details{
     margin: 20px 10px;
     width: 45%;
     position: relative;
+}
+
+.gallery-list > details[open] {
+    width: 100%;
 }
 
 .gallery-dropdown>summary>.row{
