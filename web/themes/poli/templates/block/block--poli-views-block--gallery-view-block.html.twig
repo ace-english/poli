@@ -212,6 +212,8 @@ unknown
                             <!-- check for extra link parameters -->
                             {% set query = "&" %}
                             {% set split =  youtube_link|split(query)%}
+
+                            {{ dump(split) }}
                             {% if (split|length>1) %}
                                 <!-- extra crap in the link -->
                                 {% set end_index =  split[0]|length %}
