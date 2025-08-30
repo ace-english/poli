@@ -208,7 +208,7 @@ unknown
                             {% set youtube_link = item.entity.field_youtube_link.value %}
                             {% set query = "watch?v=" %}
                             {% set split =  youtube_link|split(query)%}
-                            {% set start_index =  split[0]|length %}
+                            {% set start_index =  (split[0]|length + split|length) %}
                             <!-- check for extra link parameters -->
                             {% set query = "&" %}
                             {% set split =  youtube_link|split(query)%}
@@ -224,7 +224,7 @@ unknown
                             {{ dump(youtube_id) }}
 
                             <iframe 
-                                src="https://www.youtube.com/embed/V9Znhvbyo_c" 
+                                src="https://www.youtube.com/embed/{{youtube_id}}" 
                                 title="{{video_title}} on YouTube" 
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
