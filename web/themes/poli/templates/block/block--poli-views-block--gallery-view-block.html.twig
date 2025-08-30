@@ -178,12 +178,15 @@ unknown
 <div class="block">
 <div class="row gallery-list block-content">
     {% for row in content["#view"].result %}
+    {{ dump(row._entity.toUrl('edit-form').toString()) }}
         <details class="gallery-dropdown">
             <summary>
-            <h2>{{row._entity.get('field_title').value}}/h2>
-            {% if user.isAuthenticated %}
-                <p>You are logged in!</p>
-            {% endif %}
+            <div class="row">
+                <h2>{{row._entity.get('field_title').value}}</h2>
+                {% if user.isAuthenticated %}
+                    <p><a href="{{ row._entity.toUrl('edit-form').toString() }}" target="_blank">Edit</a></p>
+                {% endif %}
+            </div>
             </summary>       
             
             {% for item in row._entity.field_images %}
@@ -205,7 +208,7 @@ unknown
                 </div>
         
         {% endfor %}
-            
+            <p class = "h4"><a href="#" Back to top</a></p>
         </details>
     {% endfor %}
     

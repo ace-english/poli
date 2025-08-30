@@ -26,6 +26,10 @@
     text-align: right;
 }
 
+.gallery-list{
+    align-items: flex-start;
+}
+
 .gallery-dropdown summary{
     display: flex;
 }
