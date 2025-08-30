@@ -190,19 +190,38 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                
-
-                {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
-                {% set file_url = file_url(file_entity.uri[0].value) %}
-                {% set file_type = file_entity.filemime[0].value %}
+                {{dump()}}
+                {% set video_title = item.entity.field_title.value %}
 
                 <div{{ attributes.addClass('block poli-gallery-item') }}>
-                    <h2>{{item.entity.field_title.value}}</h2>
+                    <h2>{{video_title}}</h2>
                     <div class="row">
-                        <video controls>
-                            <source src="{{ file_url }}" type="{{file_type}}">
-                            Your browser does not support the video tag. Contact for examples of work
-                        </video> 
+
+                        {% if item.entity.field_gallery_item_content.entity.field_media_video_file.entity is empty %}
+                        <!-- Youtube -->
+                            {% set video_title = item.entity.field_youtube_link.value %}
+                            {{dump(video_title)}}
+                            <iframe 
+                                src="https://www.youtube.com/embed/V9Znhvbyo_c" 
+                                title="{{video_title}} on YouTube" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin" 
+                                allowfullscreen>
+                            </iframe>
+
+                        {% else %}
+                        <!-- Uploaded gallery video -->
+                            {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
+                            {% set file_url = file_url(file_entity.uri[0].value) %}
+                            {% set file_type = file_entity.filemime[0].value %}
+                            
+                                <video controls>
+                                    <source src="{{ file_url }}" type="{{file_type}}">
+                                    Your browser does not support the video tag. Contact for examples of work
+                                </video> 
+                        {% endif %}
+
                         {{item.entity.field_description.value|raw }}
                     </div>
                 </div>

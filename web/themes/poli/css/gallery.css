@@ -10,7 +10,8 @@
     width: auto;
 }
 
-.poli-gallery-item .row video {
+.poli-gallery-item .row video,
+.poli-gallery-item .row iframe {
     width: 65%;
     aspect-ratio: 16 / 9;
     margin-top: 10px;
