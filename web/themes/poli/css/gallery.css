@@ -25,3 +25,7 @@
 .poli-gallery-item .row p {
     text-align: right;
 }
+
+.gallery-dropdown summary{
+    display: flex;
+}
