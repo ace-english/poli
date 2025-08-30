@@ -165,6 +165,7 @@ good
     {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
     {{ dump(item.entity.field_gallery_item_content.entity.field_media_video_file) }}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].value )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filemime[0].value )}}
     
 unknown     
             
@@ -180,8 +181,12 @@ unknown
             {% for item in row._entity.field_images %}
                 uri
                 {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}                
-                filemime
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filemime[0].value )}}
+                file location
+                {{dump(file_url(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value ))}}     
+                description
+                {{dump({{item.entity.field_description}})}}
+                {{dump({{item.entity.field_description.value}})}}
+                
 
                 {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
                 {% set file_url = file_url(file_entity.uri[0].value) %}
