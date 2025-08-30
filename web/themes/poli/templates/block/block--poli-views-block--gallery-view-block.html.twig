@@ -208,7 +208,7 @@ unknown
                             {% set youtube_link = item.entity.field_youtube_link.value %}
                             {% set query = "watch?v=" %}
                             {% set split =  youtube_link|split(query)%}
-                            {% set start_index =  (split[0]|length + split|length) %}
+                            {% set start_index =  (split[0]|length + query|length) %}
                             <!-- check for extra link parameters -->
                             {% set query = "&" %}
                             {% set split =  youtube_link|split(query)%}
