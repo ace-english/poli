@@ -136,12 +136,12 @@ good
     {% for item in row._entity.field_images %}
     {{dump(item)}}
     {{dump(item.entity)}}
-    {{ dump(item.entity.getFields()|keys) }}
-    {{ dump(item|keys) }}
-    {{ dump(item.entity.getFields()) }}
-    {{ dump(item.entity.field_title) }}
-    {{ dump(item.entity.field_gallery_item_content) }}
-    {{ dump(item.entity.field_gallery_item_content.entity) }}
+    {{dump(item.entity.getFields()|keys) }}
+    {{dump(item|keys) }}
+    {{dump(item.entity.getFields()) }}
+    {{dump(item.entity.field_title) }}
+    {{dump(item.entity.field_gallery_item_content) }}
+    {{dump(item.entity.field_gallery_item_content.entity) }}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
@@ -151,7 +151,8 @@ good
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
-    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}                
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}
@@ -162,14 +163,18 @@ good
     {{row._entity.get('field_title').value}}
     {{item.entity.field_description.value}}
     {{item.entity.field_title.value}}
-    {{ dump(item.entity.field_gallery_item_content.getValue) }}
-    {{ dump(item.entity.get('field_gallery_item_content').getValue()) }}
-    {{ dump(item.entity.field_gallery_item_content.entity.field_media_video_file) }}
+    {{dump(item.entity.field_gallery_item_content.getValue) }}
+    {{dump(item.entity.get('field_gallery_item_content').getValue()) }}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file) }}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].value )}}
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filemime[0].value )}}
     {{dump(file_url(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value ))}}  
-                {{dump(item.entity.field_description)}}
-                {{dump(item.entity.field_description.value)}}
+    {{dump(item.entity.field_description)}}
+    {{dump(item.entity.field_description.value)}}
+
+
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file)}}
+    {{dump(item.entity.field_youtube_link.value)}}
     
 unknown     
             
@@ -190,23 +195,34 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-            field_media_video_file
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file)}}
-                value
-                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.value)}}
-                field_youtube_link
-                {{dump(item.entity.field_youtube_link)}}
-                value
-                {{dump(item.entity.field_youtube_link.value)}}
+
+
 
                 <div{{ attributes.addClass('block poli-gallery-item') }}>
                     <h2>{{video_title}}</h2>
                     <div class="row">
 
-                        {% if item.entity.field_gallery_item_content.entity.field_media_video_file.entity is empty %}
+                        {% if item.entity.field_gallery_item_content.entity.field_media_video_file is empty %}
                         <!-- Youtube -->
-                            {% set video_title = item.entity.field_youtube_link.value %}
-                            {{dump(video_title)}}
+
+                            {% set youtube_link = item.entity.field_youtube_link.value %}
+                            {% set query = "watch?v=" %}
+                            {% set split =  youtube_link|split(query)%}
+                            {% set start_index =  split[0]|length %}
+                            <!-- check for extra link parameters -->
+                            {% set query = "&" %}
+                            {% set split =  youtube_link|split(query)%}
+                            {% if (split|length>1) %}
+                                <!-- extra crap in the link -->
+                                {% set end_index =  split[0]|length %}
+                                {% set youtube_id = youtube_link|slice(start_index, end_index) %}
+                            {% else %}
+                                <!-- no additional parameters -->
+                                {% set youtube_id = youtube_link|slice(start_index) %}
+                            {% endif %}
+
+                            {{ dump(youtube_id) }}
+
                             <iframe 
                                 src="https://www.youtube.com/embed/V9Znhvbyo_c" 
                                 title="{{video_title}} on YouTube" 
