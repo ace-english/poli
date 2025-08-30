@@ -178,13 +178,14 @@ unknown
 <div class="block">
 <div class="row gallery-list block-content">
     {% for row in content["#view"].result %}
-    {{ dump(row._entity.toUrl('edit-form'))}}
+    {{ dump(row._entity)}}
         <details class="gallery-dropdown">
             <summary>
             <div class="row">
                 <h2>{{row._entity.get('field_title').value}}</h2>
                 {% if user.isAuthenticated %}
-                    <p><a href="{{ row._entity.toUrl('edit-form').toString() }}" target="_blank">Edit</a></p>
+                    {#<p><a href="url('entity.' ~ entity_type ~ '.edit_form', {(entity_type): entity_id}) }}" target="_blank">Edit</a></p>#}
+                    Edit
                 {% endif %}
             </div>
             </summary>       
