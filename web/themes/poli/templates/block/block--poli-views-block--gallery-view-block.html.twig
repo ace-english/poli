@@ -184,8 +184,8 @@ unknown
                 file location
                 {{dump(file_url(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value ))}}     
                 description
-                {{dump({{item.entity.field_description}})}}
-                {{dump({{item.entity.field_description.value}})}}
+                {{dump(item.entity.field_description)}}
+                {{dump(item.entity.field_description.value)}}
                 
 
                 {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
