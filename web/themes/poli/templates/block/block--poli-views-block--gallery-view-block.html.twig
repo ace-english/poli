@@ -190,8 +190,14 @@ unknown
             </summary>       
             
             {% for item in row._entity.field_images %}
-                {{dump()}}
-                {% set video_title = item.entity.field_title.value %}
+            field_media_video_file
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file)}}
+                value
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.value)}}
+                field_youtube_link
+                {{dump(item.entity.field_youtube_link)}}
+                value
+                {{dump(item.entity.field_youtube_link.value)}}
 
                 <div{{ attributes.addClass('block poli-gallery-item') }}>
                     <h2>{{video_title}}</h2>
