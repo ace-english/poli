@@ -185,6 +185,7 @@ unknown
                 {{dump(file_url(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value ))}}     
                 description
                 {{dump(item.entity.field_description)}}
+                {{dump(item.entity.field_description|keys)}}
                 {{dump(item.entity.field_description.value)}}
                 
 
@@ -200,7 +201,7 @@ unknown
                             <source src="{{ file_url }}" type="{{file_type}}">
                             Your browser does not support the video tag. Contact for examples of work
                         </video> 
-                        {{item.entity.field_description}}
+                        {{item.entity.field_description.value}}
                     </div>
                 </div>
         
