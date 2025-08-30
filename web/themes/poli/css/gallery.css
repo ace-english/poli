@@ -27,15 +27,47 @@
 }
 
 .gallery-list{
-    align-items: flex-start;
+    align-items: stretch;
+    flex-wrap: wrap;
 }
 
 .gallery-dropdown summary{
     display: flex;
 }
 
+details{
+  border-radius: 5px;
+  border: none;
+  transition: .2s;
+}
+
 .gallery-list > details {
-    flex-grow: 1;  
     min-height: 180px;
     margin: 20px 10px;
+    width: 45%;
+    position: relative;
+}
+
+.edit-link a {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-weight: bold;
+    color: var(--sage-green);
+}
+
+.poli-gallery-item {
+    margin-top: 43px;
   }
+
+.poli-gallery-item .row {
+    width: 100%;
+  }
+
+
+
+@media only screen and (min-width: 900px) {
+    .gallery-dropdown > summary > .row > h2 {
+        font-size: 3.2em;
+      }
+}

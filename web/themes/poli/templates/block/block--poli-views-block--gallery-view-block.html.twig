@@ -184,7 +184,7 @@ unknown
             {% set id =  row._entity.id()%}
                 <h2>{{row._entity.get('field_title').value}}</h2>
                 {% if user.isAuthenticated %}
-                    <p><a href="/admin/content/block/{{id}}" target="_blank">Edit</a></p>
+                    <p class="edit-link"><a href="/admin/content/block/{{id}}" target="_blank">Edit</a></p>
                 {% endif %}
             </div>
             </summary>       
