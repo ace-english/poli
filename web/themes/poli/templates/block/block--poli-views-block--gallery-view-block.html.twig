@@ -217,7 +217,8 @@ unknown
                             {% if (split|length>1) %}
                                 <!-- extra crap in the link -->
                                 {% set end_index =  split[0]|length %}
-                                {% set youtube_id = youtube_link|slice(start_index, end_index) %}
+                                {{dump(end_index)}}
+                                {% set youtube_id = youtube_link|slice(start_index, (end_index - start_index)) %}
                             {% else %}
                                 <!-- no additional parameters -->
                                 {% set youtube_id = youtube_link|slice(start_index) %}
