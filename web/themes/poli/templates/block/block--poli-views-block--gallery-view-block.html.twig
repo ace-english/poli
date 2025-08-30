@@ -179,6 +179,7 @@ unknown
 <div class="row gallery-list block-content">
     {% for row in content["#view"].result %}
     {{ dump(row._entity)}}
+    {{ dump(row._entity.id())}}
         <details class="gallery-dropdown">
             <summary>
             <div class="row">
