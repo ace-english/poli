@@ -29,3 +29,9 @@
 .gallery-dropdown summary{
     display: flex;
 }
+
+.gallery-list > details {
+    flex-grow: 1;  
+    min-height: 180px;
+    margin: 20px 10px;
+  }
