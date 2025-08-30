@@ -178,15 +178,13 @@ unknown
 <div class="block">
 <div class="row gallery-list block-content">
     {% for row in content["#view"].result %}
-    {{ dump(row._entity)}}
-    {{ dump(row._entity.id())}}
         <details class="gallery-dropdown">
             <summary>
             <div class="row">
+            {% set id =  row._entity.id()%}
                 <h2>{{row._entity.get('field_title').value}}</h2>
                 {% if user.isAuthenticated %}
-                    {#<p><a href="url('entity.' ~ entity_type ~ '.edit_form', {(entity_type): entity_id}) }}" target="_blank">Edit</a></p>#}
-                    Edit
+                    <p><a href="/admin/content/block/ {{id}}" target="_blank">Edit</a></p>
                 {% endif %}
             </div>
             </summary>       
@@ -210,7 +208,6 @@ unknown
                 </div>
         
         {% endfor %}
-            <p class = "h4"><a href="#" Back to top</a></p>
         </details>
     {% endfor %}
     
