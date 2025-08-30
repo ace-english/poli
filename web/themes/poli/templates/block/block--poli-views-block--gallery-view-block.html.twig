@@ -178,7 +178,7 @@ unknown
 <div class="block">
 <div class="row gallery-list block-content">
     {% for row in content["#view"].result %}
-    {{ dump(row._entity.toUrl('edit-form').toString()) }}
+    {{ dump(row._entity.toUrl('edit-form'))}}
         <details class="gallery-dropdown">
             <summary>
             <div class="row">
