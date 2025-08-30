@@ -129,33 +129,13 @@
     {% set file_entity = media_entity.field_media_video_file.entity %}
     {% set file_url = file_url(file_entity.uri.value) %}
 
-    {% set mtype = "video/mp4" %}
-
-    {#}
-    {% if 'mp4' in file_url %}
-        {% set mtype = "video/mp4" %}
-    {% if 'mov' in file_url %}
-        {% set mtype = "video/mp4" %}
-    {% if 'webm' in file_url %}
-        {% set mtype = "video/webm" %}
-    {% if 'ogg' in file_url %}
-        {% set mtype = "video/ogg" %}
-    {% if 'mkv' in file_url %}
-        {% set mtype = "video/x-matroska" %}
-
-        #}
-    <!-- detected filetype: {{mtype}} -->
+    {% set mtype = file_entity.filemime.value %}
 
     <div{{ attributes.addClass('block poli-gallery-item') }}>
     <h2>{{content.field_title}}</h2>
     <div class="row">
    <video controls>
         <source src="{{ file_url }}" type={{mtype}}>
-        <source src="{{ file_url }}" type="video/mov">
-        <source src="{{ file_url }}" type="video/ogg">
-        <source src="{{ file_url }}" type="video/mp4">
-        <source src="{{ file_url }}" type="video/webm">
-        <source src="{{ file_url }}" type="video/x-matroska">
         Your browser does not support the video tag. Contact for examples of work
     </video> 
     {{content.field_description}}
