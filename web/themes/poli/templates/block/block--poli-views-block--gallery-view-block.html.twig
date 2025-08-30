@@ -21,51 +21,89 @@
  *   displayed in front of the main title tag that appears in the template.
  * - title_suffix: Additional output populated by modules, intended to be
  *   displayed after the main title tag that appears in the template.
- 
- City of Eureka
-getFields
 
-row._entity.getFields()|keys
-0 array:17 [▼
-  0 => "id"
-  1 => "uuid"
-  2 => "revision_id"
-  3 => "langcode"
-  4 => "type"
-  5 => "revision_created"
-  6 => "revision_user"
-  7 => "revision_log"
-  8 => "status"
-  9 => "info"
-  10 => "changed"
-  11 => "reusable"
-  12 => "default_langcode"
-  13 => "revision_default"
-  14 => "revision_translation_affected"
-  15 => "field_images"
-  16 => "field_title"
-]
 
-{{ dump(item.entity.getFields()|keys) }}
-0 array:17 [▼
-  0 => "id"
-  1 => "uuid"
-  2 => "revision_id"
-  3 => "langcode"
-  4 => "type"
-  5 => "status"
-  6 => "created"
-  7 => "parent_id"
-  8 => "parent_type"
-  9 => "parent_field_name"
-  10 => "behavior_settings"
-  11 => "default_langcode"
-  12 => "revision_default"
-  13 => "revision_translation_affected"
-  14 => "field_description"
-  15 => "field_gallery_item_content"
-  16 => "field_title"
- */
+#}
+
+<div class="block">
+<div class="row gallery-list block-content">
+    {% for row in content["#view"].result %}
+        <details class="gallery-dropdown">
+            <summary>
+            <div class="row">
+            {% set id =  row._entity.id()%}
+                <h2>{{row._entity.get('field_title').value}}</h2>
+                {% if user.isAuthenticated %}
+                    <p class="edit-link"><a href="/admin/content/block/{{id}}" target="_blank">Edit</a></p>
+                {% endif %}
+            </div>
+            </summary>       
+            
+            {% for item in row._entity.field_images %}
+
+
+
+                <div{{ attributes.addClass('block poli-gallery-item') }}>
+                    <h2>{{video_title}}</h2>
+                    <div class="row">
+
+                        {% if item.entity.field_gallery_item_content.entity.field_media_video_file is empty %}
+                        <!-- Youtube -->
+
+                            {% set youtube_link = item.entity.field_youtube_link.value %}
+                            {% set query = "watch?v=" %}
+                            {% set split =  youtube_link|split(query)%}
+                            {% set start_index =  (split[0]|length + query|length) %}
+                            <!-- check for extra link parameters -->
+                            {% set query = "&" %}
+                            {% set split =  youtube_link|split(query)%}
+
+                            {% if (split|length>1) %}
+                                <!-- extra crap in the link -->
+                                {% set end_index =  split[0]|length %}
+                                {% set youtube_id = youtube_link|slice(start_index, (end_index - start_index)) %}
+                            {% else %}
+                                <!-- no additional parameters -->
+                                {% set youtube_id = youtube_link|slice(start_index) %}
+                            {% endif %}
+
+                            <iframe 
+                                src="https://www.youtube.com/embed/{{youtube_id}}" 
+                                title="{{video_title}} on YouTube" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin" 
+                                allowfullscreen>
+                            </iframe>
+
+                        {% else %}
+                        <!-- Uploaded gallery video -->
+                            {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
+                            {% set file_url = file_url(file_entity.uri[0].value) %}
+                            {% set file_type = file_entity.filemime[0].value %}
+                            
+                                <video controls>
+                                    <source src="{{ file_url }}" type="{{file_type}}">
+                                    Your browser does not support the video tag. Contact for examples of work
+                                </video> 
+                        {% endif %}
+
+                        {{item.entity.field_description.value|raw }}
+                    </div>
+                </div>
+        
+        {% endfor %}
+        </details>
+    {% endfor %}
+    
+    
+</div>
+</div>
+
+
+
+{#
+
  
     bad
                 row in content["#view"].rows
@@ -176,88 +214,4 @@ good
     {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file)}}
     {{dump(item.entity.field_youtube_link.value)}}
     
-unknown     
-            
-
-#}
-<div class="block">
-<div class="row gallery-list block-content">
-    {% for row in content["#view"].result %}
-        <details class="gallery-dropdown">
-            <summary>
-            <div class="row">
-            {% set id =  row._entity.id()%}
-                <h2>{{row._entity.get('field_title').value}}</h2>
-                {% if user.isAuthenticated %}
-                    <p class="edit-link"><a href="/admin/content/block/{{id}}" target="_blank">Edit</a></p>
-                {% endif %}
-            </div>
-            </summary>       
-            
-            {% for item in row._entity.field_images %}
-
-
-
-                <div{{ attributes.addClass('block poli-gallery-item') }}>
-                    <h2>{{video_title}}</h2>
-                    <div class="row">
-
-                        {% if item.entity.field_gallery_item_content.entity.field_media_video_file is empty %}
-                        <!-- Youtube -->
-
-                            {% set youtube_link = item.entity.field_youtube_link.value %}
-                            {% set query = "watch?v=" %}
-                            {% set split =  youtube_link|split(query)%}
-                            {% set start_index =  (split[0]|length + query|length) %}
-                            <!-- check for extra link parameters -->
-                            {% set query = "&" %}
-                            {% set split =  youtube_link|split(query)%}
-
-                            {{ dump(split) }}
-                            {% if (split|length>1) %}
-                                <!-- extra crap in the link -->
-                                {% set end_index =  split[0]|length %}
-                                {{dump(end_index)}}
-                                {% set youtube_id = youtube_link|slice(start_index, (end_index - start_index)) %}
-                            {% else %}
-                                <!-- no additional parameters -->
-                                {% set youtube_id = youtube_link|slice(start_index) %}
-                            {% endif %}
-
-                            {{ dump(youtube_id) }}
-
-                            <iframe 
-                                src="https://www.youtube.com/embed/{{youtube_id}}" 
-                                title="{{video_title}} on YouTube" 
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                                referrerpolicy="strict-origin-when-cross-origin" 
-                                allowfullscreen>
-                            </iframe>
-
-                        {% else %}
-                        <!-- Uploaded gallery video -->
-                            {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
-                            {% set file_url = file_url(file_entity.uri[0].value) %}
-                            {% set file_type = file_entity.filemime[0].value %}
-                            
-                                <video controls>
-                                    <source src="{{ file_url }}" type="{{file_type}}">
-                                    Your browser does not support the video tag. Contact for examples of work
-                                </video> 
-                        {% endif %}
-
-                        {{item.entity.field_description.value|raw }}
-                    </div>
-                </div>
-        
-        {% endfor %}
-        </details>
-    {% endfor %}
-    
-    
-</div>
-</div>
-
-
-
+    #}
