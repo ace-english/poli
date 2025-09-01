@@ -15,6 +15,14 @@
     clip-path: polygon(0 0,calc(100% - var(--p)) 0,100% 100%,0 100%);
 }
 
+
+.hero-banner,
+.hero-banner .node-taxonomy-container,
+.hero-banner .taxonomy-terms {
+  margin: 0;
+  padding: 0;
+}
+
 .site-name,
 #hero-subtitle{
   font-family: "Pathway Gothic One", sans-serif;
@@ -53,7 +61,18 @@
     min-height: 100vh;
 }
 
+.hero-banner .image-field {
+    height: 100vh;
+  }
 
+#block-poli-herobanner {
+  margin: inherit;
+  padding: 0;
+}
+
+.hero-banner .contextual {
+  left: 10px;
+}
 @media (max-width: 800px) {
     .desktop-only{
         display: none;
@@ -65,6 +84,10 @@
         display: none;
     }
 }
+
+.hero-banner .taxonomy-term {
+    width: 100%;
+  }
 
 /*
 .hero-banner #hero-subtitle,
