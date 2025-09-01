@@ -1,0 +1,218 @@
+{#
+/**
+ * @file
+ * Theme override to display a block.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ *   - label: The configured label for the block.
+ *   - label_display: The display settings for the label.
+ *   - provider: The module or other provider that provided this block plugin.
+ *   - Block plugin specific settings will also be stored here.
+ * - content: The content of this block.
+ * - attributes: array of HTML attributes populated by modules, intended to
+ *   be added to the main container tag of this template.
+ *   - id: A valid HTML ID and guaranteed unique.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+
+
+#}
+
+<div class="block">
+<div class="row gallery-list block-content">
+    {% for row in content["#view"].result %}
+        <details class="gallery-dropdown">
+            <summary>
+            <div class="row">
+            {% set id =  row._entity.id()%}
+                <h2>{{row._entity.get('field_title').value}}</h2>
+                {% if user.isAuthenticated %}
+                    <p class="edit-link"><a href="/admin/content/block/{{id}}" target="_blank">Edit</a></p>
+                {% endif %}
+            </div>
+            </summary>       
+            
+            {% for item in row._entity.field_images %}
+
+
+
+            {% set video_title = item.entity.field_title.value %}
+                <div{{ attributes.addClass('block poli-gallery-item') }}>
+                    <h2>{{video_title}}</h2>
+                    <div class="row">
+
+                        {% if item.entity.field_gallery_item_content.entity.field_media_video_file is empty %}
+                        <!-- Youtube -->
+
+                            {% set youtube_link = item.entity.field_youtube_link.value %}
+                            {% set query = "watch?v=" %}
+                            {% set split =  youtube_link|split(query)%}
+                            {% set start_index =  (split[0]|length + query|length) %}
+                            <!-- check for extra link parameters -->
+                            {% set query = "&" %}
+                            {% set split =  youtube_link|split(query)%}
+
+                            {% if (split|length>1) %}
+                                <!-- extra crap in the link -->
+                                {% set end_index =  split[0]|length %}
+                                {% set youtube_id = youtube_link|slice(start_index, (end_index - start_index)) %}
+                            {% else %}
+                                <!-- no additional parameters -->
+                                {% set youtube_id = youtube_link|slice(start_index) %}
+                            {% endif %}
+
+                            <iframe 
+                                src="https://www.youtube.com/embed/{{youtube_id}}" 
+                                title="{{video_title}} on YouTube" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin" 
+                                allowfullscreen>
+                            </iframe>
+
+                        {% else %}
+                        <!-- Uploaded gallery video -->
+                            {% set file_entity = item.entity.field_gallery_item_content.entity.field_media_video_file.entity %}
+                            {% set file_url = file_url(file_entity.uri[0].value) %}
+                            {% set file_type = file_entity.filemime[0].value %}
+                            
+                                <video controls>
+                                    <source src="{{ file_url }}" type="{{file_type}}">
+                                    Your browser does not support the video tag. Contact for examples of work
+                                </video> 
+                        {% endif %}
+
+                        {{item.entity.field_description.value|raw }}
+                    </div>
+                </div>
+        
+        {% endfor %}
+        </details>
+    {% endfor %}
+    
+    
+</div>
+</div>
+
+
+
+{#
+
+ 
+    bad
+                row in content["#view"].rows
+                {{ dump(content["#view"].getRows()) }}
+                {{ dump(content["#view"].data) }}
+                {{ dump(content["#view"].items) }}
+                {{ dump(row.entity) }}
+                {{ dump(row.nid) }}
+                {{ dump(row._entity.title.value) }}
+                {{ dump(row._entity.getFields()|keys) }}
+                {{ drupal_entity('node', row._entity.nid.value) }}
+                {{ dump(row._entity.title.["#values"]) }}
+                {{dump(row._entity.values)}}
+                {{ dump(row._entity|keys) }}
+                {{ dump(row._entity._entityStorages) }}
+                {{ row._entity.field_images}} 
+                {{ dump(row._entity.field_title.value) }}
+                {{ row._entity.get('field_title') }}
+                {{ drupal_field('field_images', row._entity) }}
+                {{ dump(row._entity.get('field_images')|render) }}
+                {{ attribute(row._entity, 'field_images').value }}
+                {{ dump(attribute(row._entity, 'field_images').value) }}
+                {{ dump(row.field_images) }}
+                {{row._entity.get('field_images')|render}}
+                {{dump(item._entity)}}
+                {{ dump(item.entity.field_title|keys) }}
+                {{ dump(item.entity.field_title.getFields()) }}
+                {{ dump(item.entity.field_gallery_item_content|keys) }}
+                {{ dump(item.entity.field_gallery_item_content.getFields()) }}
+                {{ dump(item.entity.field_gallery_item_content.list) }}
+                {{ dump(item.entity.field_gallery_item_content.list.0) }}
+                {{ dump(item.entity.field_gallery_item_content.list[0]) }}
+                {{ dump(item.entity.field_gallery_item_content.getValue().getFields()) }}   
+                {{ dump(item.entity.field_gallery_item_content|keys) }}
+                {{ dump(item.entity['field_gallery_item_content']) }}
+                {{ dump(item.entity.field_gallery_item_content.value) }}
+                {{ dump(item.entity.field_gallery_item_content.target_id) }}
+                {{ dump(item.entity.field_gallery_item_content.entitygetFields()) }}
+                {{ dump(item.entity.field_gallery_item_content.values) }}
+                {{ dump(item.entity.field_gallery_item_content.entity.field_media_video_file.getFields()) }}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.values )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity["#values"] )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename.list )}}
+                {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename["#list"] )}}
+                {{dump(item.entity.field_description|keys)}}
+    
+
+good
+    {{ dump(content["#view"])}}
+    {{ dump(content["#view"].result) }}
+    {{ dump(row._entity) }}
+    {{ dump(attribute(row._entity, 'field_images')) }}
+    {{ dump(row._entity.get('field_title')) }}
+    {{ dump(row._entity.get('field_images')) }}
+    {{ dump(row._entity.getFields()|keys) }}
+    {{ dump(row._entity.get('field_images')) }}
+    {{ dump(row._entity.field_images)}} 
+    {{ dump(row._entity.get('field_images').getValue()) }}
+    {{ dump(row._entity.get('field_images')) }}
+    {{ dump(row._entity.field_images)}} 
+    0
+    {{ dump(item.entity.field_gallery_item_content.0) }}
+    for loop
+    {% for gallery_item in item.entity.field_gallery_item_content %}
+        {{ dump(gallery_item) }}
+    {% endfor %}
+
+    {% for item in row._entity.field_images %}
+    {{dump(item)}}
+    {{dump(item.entity)}}
+    {{dump(item.entity.getFields()|keys) }}
+    {{dump(item|keys) }}
+    {{dump(item.entity.getFields()) }}
+    {{dump(item.entity.field_title) }}
+    {{dump(item.entity.field_gallery_item_content) }}
+    {{dump(item.entity.field_gallery_item_content.entity) }}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0] )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}                
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file[0].entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0] )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].entity )}}
+
+    ding ding ding!!!
+    {{row._entity.get('field_title').value}}
+    {{item.entity.field_description.value}}
+    {{item.entity.field_title.value}}
+    {{dump(item.entity.field_gallery_item_content.getValue) }}
+    {{dump(item.entity.get('field_gallery_item_content').getValue()) }}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file) }}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filename[0].value )}}
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.filemime[0].value )}}
+    {{dump(file_url(item.entity.field_gallery_item_content.entity.field_media_video_file.entity.uri[0].value ))}}  
+    {{dump(item.entity.field_description)}}
+    {{dump(item.entity.field_description.value)}}
+
+
+    {{dump(item.entity.field_gallery_item_content.entity.field_media_video_file)}}
+    {{dump(item.entity.field_youtube_link.value)}}
+    
+    #}
